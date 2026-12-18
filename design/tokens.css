@@ -1,0 +1,82 @@
+/* The First Century Genesis — generated from design/tokens.json. Night is the default theme. */
+:root,[data-theme="night"]{
+  --bg:#0b0a09;
+  --surface:#161412;
+  --surface-raised:#1f1c19;
+  --glass:rgba(28,25,22,0.62);
+  --hairline:rgba(245,241,234,0.12);
+  --ink:#f5f1ea;
+  --ink-muted:#a39c91;
+  --ink-faint:#7a7369;
+  --lamp:#d9b36c;
+  --on-light:#14110e;
+  --selected:#f5f1ea;
+  --focus:#ffffff;
+  --scrim:rgba(11,10,9,0.88);
+  --critical:#e5675a;
+  --ministry-olive:#506133;
+  --ministry-stone:#B1AD8D;
+  --ministry-brown:#483F20;
+  --space-1:4px;
+  --space-2:8px;
+  --space-3:12px;
+  --space-4:16px;
+  --space-6:24px;
+  --space-8:32px;
+  --space-12:48px;
+  --space-16:64px;
+  --space-20:80px;
+  --space-30:120px;
+  --radius-xs:6px;
+  --radius-sm:10px;
+  --radius-md:14px;
+  --radius-card:18px;
+  --radius-lg:28px;
+  --radius-pill:999px;
+  --shadow-card:0 18px 40px rgba(0,0,0,0.45);
+  --shadow-lift:0 34px 70px rgba(0,0,0,0.6);
+  --shadow-glass:0 10px 30px rgba(0,0,0,0.35);
+  --dur-quick:160ms;
+  --dur-base:320ms;
+  --dur-slow:600ms;
+  --dur-ambient:12s;
+  --ease-spring:cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-out:cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in:cubic-bezier(0.4, 0, 1, 1);
+  --font-display:"SF Pro Display", -apple-system, Inter, "Noto Sans Devanagari", "Noto Sans Tamil", system-ui, sans-serif;
+  --font-sans:"SF Pro Text", -apple-system, Inter, "Noto Sans Devanagari", "Noto Sans Tamil", "Noto Sans Hebrew", system-ui, sans-serif;
+  --font-hebrew:"Noto Sans Hebrew", "SF Hebrew", sans-serif;
+}
+[data-theme="day"]{
+  --bg:#f7f3ec;
+  --surface:#ffffff;
+  --surface-raised:#efe9df;
+  --glass:rgba(255,255,255,0.72);
+  --hairline:rgba(20,17,14,0.12);
+  --ink:#14110e;
+  --ink-muted:#655d52;
+  --ink-faint:#8c8478;
+  --lamp:#7d5a1e;
+  --on-light:#f5f1ea;
+  --selected:#14110e;
+  --focus:#14110e;
+  --scrim:rgba(11,10,9,0.88);
+  --critical:#b3261e;
+  --ministry-olive:#506133;
+  --ministry-stone:#B1AD8D;
+  --ministry-brown:#483F20;
+}
+
+/* Type styles */
+.t-title-hero{font-family:var(--font-display);font-size:112px;line-height:0.95;font-weight:600;letter-spacing:-1px;}
+.t-title-1{font-family:var(--font-display);font-size:64px;line-height:1.0;font-weight:600;}
+.t-title-2{font-family:var(--font-display);font-size:40px;line-height:1.05;font-weight:600;}
+.t-scripture{font-family:var(--font-display);font-size:30px;line-height:1.35;font-weight:500;}
+.t-headline{font-family:var(--font-sans);font-size:28px;line-height:34px;font-weight:600;letter-spacing:-0.3px;}
+.t-title-3{font-family:var(--font-sans);font-size:21px;line-height:28px;font-weight:600;}
+.t-body{font-family:var(--font-sans);font-size:19px;line-height:28px;font-weight:400;}
+.t-callout{font-family:var(--font-sans);font-size:17px;line-height:24px;font-weight:500;}
+.t-button{font-family:var(--font-sans);font-size:17px;line-height:20px;font-weight:600;}
+.t-caption{font-family:var(--font-sans);font-size:14px;line-height:18px;font-weight:500;}
+.t-eyebrow{font-family:var(--font-sans);font-size:13px;line-height:16px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;}
+.t-hebrew-word{font-family:var(--font-hebrew);font-size:36px;line-height:1.3;font-weight:500;}

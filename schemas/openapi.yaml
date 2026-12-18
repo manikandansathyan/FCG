@@ -1,0 +1,1348 @@
+openapi: 3.1.0
+info:
+  title: The First Century Genesis API (Studio and viewer data)
+  version: "3.0"
+  summary: API served by reference/studio-and-api-v3/server/server.js.
+  description: |
+    One Node.js process serves the viewer site at /, the Studio at /admin/ and this API at /api/.
+    Source: reference/studio-and-api-v3/server/server.js (routes at lines 354-558).
+
+    Sign-in sets an HttpOnly cookie named `fcg` (SameSite=Strict, 12 hours).
+    Every request that is not GET must send `Content-Type: application/json`, and its `Origin`
+    header, if present, must equal `http://<Host>` (server.js:358-362).
+
+    Routes marked "any method" in their description do not check the HTTP method in the code;
+    they are documented here as GET.
+
+    Errors are always `{ "error": "<message>" }`.
+
+    Written content (cards, articles, extras, character profiles, group study, interface text)
+    goes live only when the approver approves it. Film data (film, scenes, captions, frames)
+    publishes at once when saved.
+servers:
+  - url: http://localhost:8830
+    description: Local default (binds to 127.0.0.1 only)
+tags:
+  - name: Public
+  - name: Session
+  - name: Reference
+  - name: Items
+  - name: Workflow
+  - name: Review
+  - name: People
+  - name: Media
+  - name: Translation
+security:
+  - session: []
+
+paths:
+  /api/bundle.js:
+    get:
+      tags: [Public]
+      summary: Live content for the viewer, as JavaScript
+      description: |
+        Built by bundleJS() in server/db.js:123-138 from live versions only. Defines the globals
+        TOWER, LIBRARY, KINDS, GROUP, LANGS, UI, TR, SUBS, CATS, COMING and HOME_GLOW.
+      security: []
+      parameters:
+        - name: film
+          in: query
+          schema: { type: string, default: tower }
+      responses:
+        "200":
+          description: JavaScript source
+          content:
+            text/javascript:
+              schema: { type: string }
+
+  /api/live:
+    get:
+      tags: [Public]
+      summary: Live update stream (server-sent events)
+      description: |
+        Sends `event: hello` on connect, then `event: live` whenever content goes live
+        (approve, sign-off, batch, film data save, card placement, image replaced).
+        A comment ping is sent every 25 seconds. server.js:366-372.
+      security: []
+      responses:
+        "200":
+          description: Event stream. Each `live` event's data is a LiveEvent JSON object.
+          content:
+            text/event-stream:
+              schema: { type: string }
+
+  /api/login:
+    post:
+      tags: [Session]
+      summary: Sign in with email and password
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string }
+                password: { type: string }
+      responses:
+        "200":
+          description: Signed in. Sets the `fcg` cookie.
+          headers:
+            Set-Cookie: { schema: { type: string } }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Ok" }
+        "401": { $ref: "#/components/responses/Error" }
+
+  /api/logout:
+    post:
+      tags: [Session]
+      summary: Sign out (deletes the session and clears the cookie)
+      security: []
+      requestBody:
+        content:
+          application/json:
+            schema: { type: object }
+      responses:
+        "200":
+          description: Signed out
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Ok" }
+
+  /api/demo:
+    get:
+      tags: [Session]
+      summary: Demo mode status and the accounts that can be chosen
+      description: |
+        Public. When demo mode is on (FCG_DEMO is not "0", the default), lists every active account.
+        When off, `users` is empty. Demo mode must be off on any server that faces the internet.
+      security: []
+      responses:
+        "200":
+          description: Demo status
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  on: { type: boolean }
+                  users:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id: { type: integer }
+                        name: { type: string }
+                        role: { $ref: "#/components/schemas/Role" }
+                        lang: { type: [string, "null"] }
+                        roleLabel: { type: string }
+                        about: { type: string }
+
+  /api/demo/login:
+    post:
+      tags: [Session]
+      summary: One-click sign-in as any active account (demo mode only)
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id]
+              properties:
+                id: { type: integer }
+      responses:
+        "200":
+          description: Signed in. Sets the `fcg` cookie.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Ok" }
+        "403": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+
+  /api/me:
+    get:
+      tags: [Session]
+      summary: The signed-in person and what they can do (any method)
+      responses:
+        "200":
+          description: Current user
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Me" }
+        "401": { $ref: "#/components/responses/Error" }
+
+  /api/meta:
+    get:
+      tags: [Reference]
+      summary: Roles, types, steps, ready languages, translation status, films (any method)
+      responses:
+        "200":
+          description: Reference data
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  roles:
+                    type: object
+                    additionalProperties:
+                      type: object
+                      properties:
+                        label: { type: string }
+                        about: { type: string }
+                  types:
+                    type: object
+                    additionalProperties:
+                      type: object
+                      properties:
+                        label: { type: string }
+                  steps: { type: array, items: { type: string } }
+                  stepLabels: { type: object, additionalProperties: { type: string } }
+                  written: { type: array, items: { type: string } }
+                  film: { type: array, items: { type: string } }
+                  langs:
+                    type: array
+                    description: Only languages with ready true.
+                    items: { $ref: "#/components/schemas/Language" }
+                  translate: { $ref: "#/components/schemas/TranslateStatus" }
+                  films:
+                    type: array
+                    items: { $ref: "#/components/schemas/Film" }
+        "401": { $ref: "#/components/responses/Error" }
+
+  /api/dashboard:
+    get:
+      tags: [Reference]
+      summary: Counts by state, the caller's queue, recent activity (any method)
+      responses:
+        "200":
+          description: Dashboard
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  counts:
+                    type: object
+                    additionalProperties: { type: integer }
+                  queue:
+                    type: object
+                    properties:
+                      forYou: { type: array, items: { $ref: "#/components/schemas/ItemSummary" } }
+                      unsigned: { type: array, items: { $ref: "#/components/schemas/ItemSummary" } }
+                      inProgress: { type: array, items: { $ref: "#/components/schemas/ItemSummary" } }
+                  recent:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        action: { type: string }
+                        note: { type: [string, "null"] }
+                        at: { type: string }
+                        item_id: { type: [integer, "null"] }
+                        name: { type: [string, "null"] }
+                        title: { type: [string, "null"] }
+        "401": { $ref: "#/components/responses/Error" }
+
+  /api/films:
+    get:
+      tags: [Reference]
+      summary: Films with counts (any method)
+      responses:
+        "200":
+          description: Films
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  allOf:
+                    - $ref: "#/components/schemas/Film"
+                    - type: object
+                      properties:
+                        hero: { type: [string, "null"] }
+                        logline: { type: [string, "null"] }
+                        runtime: { type: [number, "null"] }
+                        cards: { type: integer }
+                        articles: { type: integer }
+                        frames: { type: integer }
+                        waiting: { type: integer, description: Written items waiting for approval or sign-off }
+        "401": { $ref: "#/components/responses/Error" }
+
+  /api/films/{filmId}/timeline:
+    get:
+      tags: [Reference]
+      summary: Scenes, cards, hotspot frames and captions on one clock (any method)
+      parameters:
+        - name: filmId
+          in: path
+          required: true
+          schema: { type: string, pattern: "^[a-z0-9_-]+$" }
+      responses:
+        "200":
+          description: Timeline
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Timeline" }
+        "401": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+
+  /api/filmbook:
+    get:
+      tags: [Reference]
+      summary: A film's text in reading order (any method; not used by the Studio)
+      parameters:
+        - $ref: "#/components/parameters/Film"
+      responses:
+        "200":
+          description: Film book
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  film: { $ref: "#/components/schemas/FilmBookEntry" }
+                  scenes: { type: array, items: { $ref: "#/components/schemas/FilmBookEntry" } }
+                  cards: { type: array, items: { $ref: "#/components/schemas/FilmBookEntry" } }
+                  captions: { type: array, items: { $ref: "#/components/schemas/FilmBookEntry" } }
+                  people: { type: array, items: { $ref: "#/components/schemas/FilmBookEntry" } }
+                  articles: { type: array, items: { $ref: "#/components/schemas/FilmBookEntry" } }
+        "401": { $ref: "#/components/responses/Error" }
+
+  /api/sources:
+    get:
+      tags: [Reference]
+      summary: Every reference used in a film's cards and articles (any method)
+      parameters:
+        - $ref: "#/components/parameters/Film"
+      responses:
+        "200":
+          description: Sources
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    ref: { type: string }
+                    kind:
+                      type: string
+                      enum: [Scripture, Torah, Mishnah and Talmud, Targum and Midrash, History, Other reference]
+                    uses:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          id: { type: integer }
+                          type: { type: string }
+                          title: { type: string }
+                    passage: { type: string }
+                    issues: { type: array, items: { type: string } }
+        "401": { $ref: "#/components/responses/Error" }
+
+  /api/audit:
+    get:
+      tags: [Reference]
+      summary: Last 400 audit events, without imports (any method)
+      description: Roles superadmin, admin, tech, approver, analyst.
+      responses:
+        "200":
+          description: Events, newest first
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id: { type: integer }
+                    action: { type: string }
+                    note: { type: [string, "null"] }
+                    at: { type: string }
+                    item_id: { type: [integer, "null"] }
+                    version_id: { type: [integer, "null"] }
+                    name: { type: [string, "null"] }
+                    role: { type: [string, "null"] }
+                    title: { type: [string, "null"] }
+        "401": { $ref: "#/components/responses/Error" }
+        "403": { $ref: "#/components/responses/Error" }
+
+  /api/review:
+    get:
+      tags: [Review]
+      summary: The approver's review list, grouped the way the film runs (any method)
+      description: |
+        Approver, admin and superadmin see written items at `approval` and live items not yet signed off.
+        Reviewers see written items at `factcheck` or `theology`. Other roles get 403. server.js:216-230.
+      parameters:
+        - $ref: "#/components/parameters/Film"
+      responses:
+        "200":
+          description: Review list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: "#/components/schemas/ReviewItem" }
+                  scenes:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        n: { type: integer }
+                        title: { type: string }
+                        t: { type: number }
+        "401": { $ref: "#/components/responses/Error" }
+        "403": { $ref: "#/components/responses/Error" }
+
+  /api/items:
+    get:
+      tags: [Items]
+      summary: List items
+      parameters:
+        - name: film
+          in: query
+          description: Film id (default tower), or `platform` for platform-wide settings.
+          schema: { type: string, default: tower }
+        - name: type
+          in: query
+          schema: { $ref: "#/components/schemas/ItemType" }
+        - name: q
+          in: query
+          description: Text search over title, key and the JSON data.
+          schema: { type: string }
+        - name: state
+          in: query
+          schema: { $ref: "#/components/schemas/ItemState" }
+        - name: full
+          in: query
+          description: Any non-empty value adds `data` (working version, or live) to each row.
+          schema: { type: string }
+      responses:
+        "200":
+          description: Items
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  allOf:
+                    - $ref: "#/components/schemas/ItemSummary"
+                    - type: object
+                      properties:
+                        data: { description: Present only with full. }
+        "401": { $ref: "#/components/responses/Error" }
+    post:
+      tags: [Items]
+      summary: Create an item
+      description: |
+        Needs write rights for the type; translators cannot create items. Written types start as a draft.
+        Film data and non-wording settings are published at once. server.js:428-440.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [type, key]
+              properties:
+                type: { $ref: "#/components/schemas/ItemType" }
+                key: { type: string, description: "Cleaned to a-z, 0-9, _ and -. Cannot change later." }
+                film: { type: string, default: tower, description: Ignored for settings. }
+                data: { type: object }
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ItemDetail" }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Error" }
+        "403": { $ref: "#/components/responses/Error" }
+        "409": { $ref: "#/components/responses/Error" }
+
+  /api/items/{id}:
+    parameters:
+      - $ref: "#/components/parameters/ItemId"
+    get:
+      tags: [Items]
+      summary: One item with live and working versions, history and events
+      responses:
+        "200":
+          description: Item
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ItemDetail" }
+        "401": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+    put:
+      tags: [Items]
+      summary: Save an item
+      description: |
+        Written content: creates or updates the working version (draft). At later steps only superadmin,
+        admin, approver and reviewer may edit. Translators may change only their own language.
+        Card `t` and `thumb` are kept from the existing data unless the caller can place cards.
+        Film data and non-wording settings: published at once and announced. server.js:65-92.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [data]
+              properties:
+                data: { type: object }
+      responses:
+        "200":
+          description: Saved
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ItemDetail" }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Error" }
+        "403": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+
+  /api/items/{id}/submit:
+    parameters: [ { $ref: "#/components/parameters/ItemId" } ]
+    post:
+      tags: [Workflow]
+      summary: Submit a draft for fact-check
+      description: Roles that write the type. Fails if the content checks fail. server.js:130-135.
+      requestBody: { $ref: "#/components/requestBodies/OptionalNote" }
+      responses:
+        "200":
+          description: The item after the action
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ItemDetail" }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Error" }
+        "403": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+
+  /api/items/{id}/pass:
+    parameters: [ { $ref: "#/components/parameters/ItemId" } ]
+    post:
+      tags: [Workflow]
+      summary: Pass fact-check or theological review to the next step
+      description: Reviewer or superadmin. server.js:136-141.
+      requestBody: { $ref: "#/components/requestBodies/OptionalNote" }
+      responses:
+        "200":
+          description: The item after the action
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ItemDetail" }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Error" }
+        "403": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+
+  /api/items/{id}/sendback:
+    parameters: [ { $ref: "#/components/parameters/ItemId" } ]
+    post:
+      tags: [Workflow]
+      summary: Send the working version back to draft
+      description: Reviewer or approver; at the approval step only the approver. A note is required. server.js:142-147.
+      requestBody: { $ref: "#/components/requestBodies/RequiredNote" }
+      responses:
+        "200":
+          description: The item after the action
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ItemDetail" }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Error" }
+        "403": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+
+  /api/items/{id}/approve:
+    parameters: [ { $ref: "#/components/parameters/ItemId" } ]
+    post:
+      tags: [Workflow]
+      summary: Approve the working version and put it live
+      description: Approver only. Allowed from any step; announced on the live stream. server.js:148-156.
+      requestBody: { $ref: "#/components/requestBodies/OptionalNote" }
+      responses:
+        "200":
+          description: The item after the action
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ItemDetail" }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Error" }
+        "403": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+
+  /api/items/{id}/withdraw:
+    parameters: [ { $ref: "#/components/parameters/ItemId" } ]
+    post:
+      tags: [Workflow]
+      summary: Withdraw the working version (the live version stays)
+      description: The version's author, admin, superadmin or approver. server.js:157-161.
+      requestBody: { $ref: "#/components/requestBodies/OptionalNote" }
+      responses:
+        "200":
+          description: The item after the action
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ItemDetail" }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Error" }
+        "403": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+
+  /api/items/{id}/signoff:
+    parameters: [ { $ref: "#/components/parameters/ItemId" } ]
+    post:
+      tags: [Workflow]
+      summary: Sign off live content as it is
+      description: Approver only. The item must be live, unsigned and have no draft. server.js:111-117.
+      requestBody: { $ref: "#/components/requestBodies/OptionalNote" }
+      responses:
+        "200":
+          description: The item after the action
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ItemDetail" }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Error" }
+        "403": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+
+  /api/items/{id}/request:
+    parameters: [ { $ref: "#/components/parameters/ItemId" } ]
+    post:
+      tags: [Workflow]
+      summary: Ask for a change to live content (opens a draft copied from the live version)
+      description: Approver or reviewer. A note is required. Fails if a draft already exists. server.js:118-126.
+      requestBody: { $ref: "#/components/requestBodies/RequiredNote" }
+      responses:
+        "200":
+          description: The item after the action
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ItemDetail" }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Error" }
+        "403": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+
+  /api/items/{id}/versions/{versionId}:
+    get:
+      tags: [Items]
+      summary: One version of an item
+      parameters:
+        - $ref: "#/components/parameters/ItemId"
+        - name: versionId
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Version
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id: { type: integer }
+                  data: { description: Content JSON }
+                  status: { $ref: "#/components/schemas/VersionStatus" }
+                  author: { type: [integer, "null"] }
+                  created_at: { type: string }
+                  updated_at: { type: string }
+                  by: { type: string }
+                  statusLabel: { type: string }
+        "401": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+
+  /api/items/{id}/restore:
+    parameters: [ { $ref: "#/components/parameters/ItemId" } ]
+    post:
+      tags: [Workflow]
+      summary: Restore an earlier version (it waits at the approval step)
+      description: Approver, admin or superadmin. No draft may be in progress. server.js:165-173.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version]
+              properties:
+                version: { type: integer }
+      responses:
+        "200":
+          description: The item after the action
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ItemDetail" }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Error" }
+        "403": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+
+  /api/items/{id}/comment:
+    parameters: [ { $ref: "#/components/parameters/ItemId" } ]
+    post:
+      tags: [Workflow]
+      summary: Add a note to an item
+      description: Any signed-in user. server.js:464-469.
+      requestBody: { $ref: "#/components/requestBodies/RequiredNote" }
+      responses:
+        "200":
+          description: The item after the action
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ItemDetail" }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Error" }
+        "403": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+
+  /api/items/{id}/place:
+    parameters: [ { $ref: "#/components/parameters/ItemId" } ]
+    post:
+      tags: [Workflow]
+      summary: Move a card on the timeline or change its picture framing
+      description: |
+        Superadmin, admin or tech; cards only. Patches the live and working versions in place, without review.
+        `t` is rounded to 0.1 s. Announced on the live stream. server.js:96-106.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                t: { type: number, minimum: 0 }
+                thumb:
+                  type: object
+                  properties:
+                    img: { type: string }
+                    z: { type: string }
+                    pos: { type: string }
+      responses:
+        "200":
+          description: The item after the action
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ItemDetail" }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Error" }
+        "403": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+
+  /api/batch:
+    post:
+      tags: [Review]
+      summary: Approve or sign off several items at once
+      description: Each item is checked as if sent alone (approver only). At most 500 ids. server.js:470-476.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [action, ids]
+              properties:
+                action: { type: string, enum: [approve, signoff] }
+                ids: { type: array, items: { type: integer }, maxItems: 500 }
+                note: { type: string }
+      responses:
+        "200":
+          description: Result per item
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  done: { type: array, items: { type: integer } }
+                  failed:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id: { type: integer }
+                        error: { type: string }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Error" }
+
+  /api/users:
+    get:
+      tags: [People]
+      summary: List accounts
+      description: Superadmin or admin.
+      responses:
+        "200":
+          description: Accounts
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/User" }
+        "401": { $ref: "#/components/responses/Error" }
+        "403": { $ref: "#/components/responses/Error" }
+    post:
+      tags: [People]
+      summary: Add an account
+      description: Superadmin or admin. Only a superadmin can add a superadmin. server.js:484-492.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, role, password]
+              properties:
+                name: { type: string, description: Defaults to the email. }
+                email: { type: string }
+                role: { $ref: "#/components/schemas/Role" }
+                lang: { type: string, description: Kept only for translators. }
+                password: { type: string, minLength: 8 }
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id: { type: integer }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Error" }
+        "403": { $ref: "#/components/responses/Error" }
+        "409": { $ref: "#/components/responses/Error" }
+
+  /api/users/{userId}:
+    put:
+      tags: [People]
+      summary: Change a role or switch an account on or off
+      description: |
+        Superadmin or admin. Only a superadmin can change a superadmin or give that role.
+        You cannot switch off your own account. Switching off deletes the account's sessions. server.js:493-500.
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                role: { $ref: "#/components/schemas/Role" }
+                lang: { type: string }
+                active: { type: boolean }
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Ok" }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Error" }
+        "403": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+
+  /api/media:
+    get:
+      tags: [Media]
+      summary: Image library with where each image is used
+      responses:
+        "200":
+          description: Images
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Media" }
+        "401": { $ref: "#/components/responses/Error" }
+    post:
+      tags: [Media]
+      summary: Upload an image (named by the naming rule)
+      description: |
+        Superadmin, admin, tech, contributor or approver. Body up to 40 MB; picture up to 30 MB.
+        JPEG is stored as sent; PNG, WebP and HEIC are converted to JPEG with macOS `sips`.
+        Written to site/img/<name>.jpg. server.js:523-532.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: "#/components/schemas/MediaNameInput"
+                - type: object
+                  required: [data]
+                  properties:
+                    data:
+                      type: string
+                      description: "Data URL: data:image/(jpeg|png|webp|heic);base64,..."
+                    caption: { type: string }
+                    tags: { type: array, items: { type: string } }
+      responses:
+        "201":
+          description: Added
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Media" }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Error" }
+        "403": { $ref: "#/components/responses/Error" }
+        "409": { $ref: "#/components/responses/Error" }
+        "413": { $ref: "#/components/responses/Error" }
+
+  /api/media/rule:
+    post:
+      tags: [Media]
+      summary: Preview the file name the naming rule gives
+      description: Any signed-in user. server.js:269-278.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/MediaNameInput" }
+      responses:
+        "200":
+          description: Name without .jpg
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  name: { type: string, examples: [FCG01_S03_0338_shepherd-boy] }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Error" }
+
+  /api/media/{file}:
+    put:
+      tags: [Media]
+      summary: Replace an image (keeps its name) or edit its title, caption, tags or kind
+      description: Superadmin, admin, tech, contributor or approver. Replacing raises `rev` and is announced. server.js:533-542.
+      parameters:
+        - name: file
+          in: path
+          required: true
+          schema: { type: string, pattern: "^[A-Za-z0-9_-]+$" }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data: { type: string, description: Data URL of the new picture }
+                title: { type: string }
+                caption: { type: string }
+                tags: { type: array, items: { type: string } }
+                kind: { $ref: "#/components/schemas/MediaKind" }
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Media" }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Error" }
+        "403": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+
+  /api/translate:
+    post:
+      tags: [Translation]
+      summary: AI draft translation of an item's written fields (not saved)
+      description: |
+        Needs write rights for the item's type (not analyst); translators only in their own language.
+        Types with translatable fields: card, article, backstory, person. Scripture passages are never
+        machine translated: card passages come back empty with textNeeded true. The draft carries `_ai`.
+        server.js:548-556, translate.js:42-61.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, lang]
+              properties:
+                id: { type: integer }
+                lang: { type: string, pattern: "^[a-z]{2}$", description: Not en. }
+      responses:
+        "200":
+          description: Draft
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  lang: { type: string }
+                  draft: { type: object, description: "Shaped like data.i18n.<lang>, with _ai: { by, at }." }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Error" }
+        "403": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+        "412":
+          description: No Gemini key is set on the server
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "502": { $ref: "#/components/responses/Error" }
+
+components:
+  securitySchemes:
+    session:
+      type: apiKey
+      in: cookie
+      name: fcg
+
+  parameters:
+    ItemId:
+      name: id
+      in: path
+      required: true
+      schema: { type: integer }
+    Film:
+      name: film
+      in: query
+      schema: { type: string, default: tower }
+
+  requestBodies:
+    OptionalNote:
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              note: { type: string }
+    RequiredNote:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [note]
+            properties:
+              note: { type: string, minLength: 1 }
+
+  responses:
+    Error:
+      description: Error with a plain message
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+
+
+  schemas:
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error: { type: string }
+
+    Ok:
+      type: object
+      properties:
+        ok: { type: boolean, const: true }
+
+    Role:
+      type: string
+      enum: [superadmin, admin, tech, approver, reviewer, contributor, translator, analyst]
+
+    ItemType:
+      type: string
+      enum: [film, scene, card, article, person, frame, caption, group, backstory, setting]
+
+    ItemState:
+      type: string
+      description: Working version status, or live, or unsigned (live, waiting for sign-off).
+      enum: [draft, factcheck, theology, approval, live, unsigned]
+
+    VersionStatus:
+      type: string
+      enum: [draft, factcheck, theology, approval, live, superseded, withdrawn]
+
+    MediaKind:
+      type: string
+      enum: [frame, still, poster, concept, site]
+
+    Language:
+      type: object
+      properties:
+        code: { type: string }
+        name: { type: string }
+        native: { type: string }
+        group: { type: string }
+        ready: { type: boolean }
+        audio: { type: boolean }
+
+    TranslateStatus:
+      type: object
+      properties:
+        provider: { type: string }
+        model: { type: string }
+        configured: { type: boolean }
+        howTo: { type: string }
+
+    Film:
+      type: object
+      properties:
+        id: { type: string }
+        title: { type: string }
+        sort: { type: integer }
+        status: { type: string }
+
+    Me:
+      type: object
+      properties:
+        id: { type: integer }
+        email: { type: string }
+        name: { type: string }
+        role: { $ref: "#/components/schemas/Role" }
+        lang: { type: [string, "null"] }
+        roleLabel: { type: string }
+        roleAbout: { type: string }
+        demo: { type: boolean }
+        can:
+          type: object
+          properties:
+            approve: { type: boolean }
+            review: { type: boolean }
+            users: { type: boolean }
+            audit: { type: boolean }
+            restore: { type: boolean }
+            place: { type: boolean }
+            media: { type: boolean }
+            write: { type: array, items: { $ref: "#/components/schemas/ItemType" } }
+
+    User:
+      type: object
+      properties:
+        id: { type: integer }
+        email: { type: string }
+        name: { type: string }
+        role: { $ref: "#/components/schemas/Role" }
+        lang: { type: [string, "null"] }
+        active: { type: integer, enum: [0, 1] }
+        created_at: { type: string }
+
+    ItemSummary:
+      type: object
+      description: server.js:41-48
+      properties:
+        id: { type: integer }
+        film_id: { type: [string, "null"] }
+        type: { $ref: "#/components/schemas/ItemType" }
+        typeLabel: { type: string }
+        key: { type: string }
+        sort: { type: number }
+        title: { type: string }
+        state: { $ref: "#/components/schemas/ItemState" }
+        stateLabel: { type: string }
+        isLive: { type: boolean }
+        signed: { type: boolean }
+        updated: { type: [string, "null"] }
+        by: { type: [string, "null"] }
+
+    Version:
+      type: object
+      properties:
+        id: { type: integer }
+        data: { description: Content JSON. Shapes are in docs/08-database.md. }
+        status: { $ref: "#/components/schemas/VersionStatus" }
+        author: { type: [integer, "null"] }
+        from_id: { type: [integer, "null"] }
+        created_at: { type: string }
+        updated_at: { type: string }
+        problems:
+          type: array
+          description: Only on the working version. Failed content checks.
+          items: { type: string }
+
+    ItemDetail:
+      description: server.js:49-57
+      allOf:
+        - $ref: "#/components/schemas/ItemSummary"
+        - type: object
+          properties:
+            live:
+              oneOf:
+                - $ref: "#/components/schemas/Version"
+                - type: "null"
+            work:
+              oneOf:
+                - $ref: "#/components/schemas/Version"
+                - type: "null"
+            history:
+              type: array
+              items:
+                type: object
+                properties:
+                  id: { type: integer }
+                  status: { $ref: "#/components/schemas/VersionStatus" }
+                  author: { type: [integer, "null"] }
+                  created_at: { type: string }
+                  updated_at: { type: string }
+                  by: { type: string }
+                  statusLabel: { type: string }
+            events:
+              type: array
+              items:
+                type: object
+                properties:
+                  action: { type: string }
+                  note: { type: [string, "null"] }
+                  at: { type: string }
+                  version_id: { type: [integer, "null"] }
+                  name: { type: [string, "null"] }
+
+    ReviewItem:
+      allOf:
+        - $ref: "#/components/schemas/ItemSummary"
+        - type: object
+          properties:
+            mode: { type: string, enum: [change, signoff] }
+            before: { description: Live data when mode is change, else null. }
+            after: { description: The data to approve. }
+            group: { type: string, description: "e.g. Scene 3 · <title>, Articles, Character profiles" }
+            order: { type: number }
+            t: { type: [number, "null"] }
+            frame: { type: [string, "null"], description: Image name of the film frame at the card's moment }
+            last:
+              type: [object, "null"]
+              properties:
+                note: { type: [string, "null"] }
+                action: { type: string }
+                name: { type: [string, "null"] }
+
+    FilmBookEntry:
+      allOf:
+        - $ref: "#/components/schemas/ItemSummary"
+        - type: object
+          properties:
+            data: { description: Working version data, or live }
+            liveData: { description: Live data or null }
+            changed: { type: boolean }
+
+    Timeline:
+      type: object
+      description: server.js:233-247
+      properties:
+        film:
+          type: object
+          properties:
+            id: { type: string }
+            title: { type: string }
+            runtime: { type: number }
+            stream: { type: string }
+            hero: { type: [string, "null"] }
+        scenes:
+          type: array
+          items:
+            type: object
+            properties:
+              id: { type: integer }
+              n: { type: integer }
+              t: { type: number }
+              end: { type: number }
+              title: { type: string }
+              place: { type: string }
+              time: { type: string }
+              img: { type: string }
+        cards:
+          type: array
+          items:
+            type: object
+            properties:
+              id: { type: integer }
+              key: { type: string }
+              t: { type: number }
+              title: { type: string }
+              kind: { type: string }
+              sub: { type: string }
+              thumb: { type: object }
+              state: { $ref: "#/components/schemas/ItemState" }
+              stateLabel: { type: string }
+        frames:
+          type: array
+          items:
+            type: object
+            properties:
+              id: { type: integer }
+              t: { type: number }
+              img: { type: string }
+              points:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    x: { type: number }
+                    y: { type: number }
+                    card: { type: string }
+        captions:
+          type: array
+          items:
+            type: object
+            properties:
+              id: { type: integer }
+              t: { type: number }
+              d: { type: number }
+              en: { type: string }
+            additionalProperties: { type: string }
+
+    MediaNameInput:
+      type: object
+      properties:
+        kind: { $ref: "#/components/schemas/MediaKind" }
+        film: { type: [string, "null"], description: Film id. Without a film the name starts SITE_. }
+        scene: { type: [integer, "null"] }
+        t: { type: [number, "null"], description: Seconds into the film }
+        subject: { type: string, description: What it shows; falls back to title }
+        title: { type: string }
+
+    Media:
+      type: object
+      properties:
+        file: { type: string }
+        title: { type: string }
+        caption: { type: string }
+        tags: { type: array, items: { type: string } }
+        kind: { $ref: "#/components/schemas/MediaKind" }
+        film_id: { type: [string, "null"] }
+        scene: { type: [integer, "null"] }
+        t: { type: [number, "null"] }
+        width: { type: [integer, "null"] }
+        height: { type: [integer, "null"] }
+        rev: { type: integer }
+        added_by: { type: [integer, "null"] }
+        created_at: { type: string }
+        updated_at: { type: string }
+        sceneTitle: { type: [string, "null"] }
+        usedBy:
+          type: array
+          items:
+            type: object
+            properties:
+              id: { type: integer }
+              type: { $ref: "#/components/schemas/ItemType" }
+              typeLabel: { type: string }
+              title: { type: string }
+
+    LiveEvent:
+      type: object
+      properties:
+        film: { type: [string, "null"] }
+        items: { type: array, items: { type: integer } }
+        media: { type: string }
+        stamp: { type: integer }

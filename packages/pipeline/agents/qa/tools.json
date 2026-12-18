@@ -1,0 +1,20 @@
+{
+ "tools": [
+  {
+   "name": "run_validate",
+   "description": "run validate (read-only; provided by the harness)"
+  },
+  {
+   "name": "read_timeline",
+   "description": "read timeline (read-only; provided by the harness)"
+  },
+  {
+   "name": "read_cards",
+   "description": "read cards (read-only; provided by the harness)"
+  },
+  {
+   "name": "read_contact_sheet",
+   "description": "read contact sheet (read-only; provided by the harness)"
+  }
+ ]
+}

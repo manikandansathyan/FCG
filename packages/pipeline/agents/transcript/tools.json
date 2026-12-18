@@ -1,0 +1,12 @@
+{
+ "tools": [
+  {
+   "name": "read_stt_words",
+   "description": "read stt words (read-only; provided by the harness)"
+  },
+  {
+   "name": "read_script",
+   "description": "read script (read-only; provided by the harness)"
+  }
+ ]
+}

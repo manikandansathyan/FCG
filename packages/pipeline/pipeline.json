@@ -1,0 +1,20 @@
+{
+  "name": "fcg upload pipeline",
+  "note": "One run per film delivery. Code stages are deterministic; agent stages write drafts that code validates. Two approval gates belong to Dr. Victoria Sarvadi and cover written text only.",
+  "stages": [
+    { "n": 1, "id": "intake",       "by": "code",  "does": "Receive the final master + scene markers (+ optional video-only EDL). Checksum, probe with ffprobe, remove the 01:00:00:00 timecode offset.", "out": "intake.json" },
+    { "n": 2, "id": "encode",       "by": "code",  "does": "ffmpeg to HLS fMP4, 20 s segments, 24 fps, 48 kHz audio; poster stills.", "out": "film/film.txt, init.mp4, seg*.mp4" },
+    { "n": 3, "id": "shots",        "by": "code",  "does": "Shot boundaries from the EDL if given, else ffmpeg scene-change detection; one still per shot.", "out": "timeline.shots" },
+    { "n": 4, "id": "scenes",       "by": "code + agent:scenes", "does": "Scene times from the editor's markers (code); titles, place, time of day (agent).", "out": "timeline.scenes" },
+    { "n": 5, "id": "transcript",   "by": "agent:transcript", "does": "Speech-to-text aligned to the script.", "out": "transcript.json" },
+    { "n": 6, "id": "subtitles-en", "by": "agent:subtitles-en + code", "does": "Lines by the agent; frame-snapped times and gaps by code.", "out": "timeline.subtitles.en", "gate": "Victoria approves English text" },
+    { "n": 7, "id": "placement",    "by": "agent:card-placement + agent:hotspots + people", "does": "Proposed placements and hotspots; the tech team accepts or moves them in the Studio.", "out": "timeline.placements" },
+    { "n": 8, "id": "translation",  "by": "agent:translation + agent:scripture-guard", "does": "Per language, by line id. Scripture inserted from the licensed Bible.", "out": "timeline.subtitles.<lang>, cards.<lang>.json", "gate": "Victoria approves each language" },
+    { "n": 9, "id": "release",      "by": "code + agent:qa", "does": "validate.js must pass with 0 errors; QA report; publish to a new version folder on the CDN.", "out": "/films/<film>/v<version>/" }
+  ],
+  "rules": [
+    "Models only ever receive [{id, text}] and return the same ids. They never see or produce timecodes.",
+    "Any validation error blocks the release.",
+    "A language is shown to viewers only when every line and card in it is complete and approved."
+  ]
+}

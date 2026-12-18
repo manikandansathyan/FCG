@@ -1,0 +1,8 @@
+{
+ "tools": [
+  {
+   "name": "read_transcript",
+   "description": "read transcript (read-only; provided by the harness)"
+  }
+ ]
+}

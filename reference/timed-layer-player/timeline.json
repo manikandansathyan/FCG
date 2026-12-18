@@ -1,0 +1,2131 @@
+{
+ "schema": "fcg.timeline/1",
+ "film": "tower",
+ "version": 1,
+ "fps": 24,
+ "durationMs": 1695000,
+ "zeroPoint": "first frame of the streamed master (film/film.txt)",
+ "scenes": [
+  {
+   "id": "s01",
+   "start": 0,
+   "end": 94000,
+   "title": "Rachel’s Tomb",
+   "place": "The Jerusalem road",
+   "time": "Before dawn"
+  },
+  {
+   "id": "s02",
+   "start": 94000,
+   "end": 427000,
+   "title": "The Fold at Dawn",
+   "place": "The fold at Migdal Eder",
+   "time": "First light"
+  },
+  {
+   "id": "s03",
+   "start": 427000,
+   "end": 736000,
+   "title": "The Fields by Day",
+   "place": "The fields of Migdal Eder",
+   "time": "Day"
+  },
+  {
+   "id": "s04",
+   "start": 736000,
+   "end": 932000,
+   "title": "The Arrival",
+   "place": "The fields",
+   "time": "Sundown"
+  },
+  {
+   "id": "s05",
+   "start": 932000,
+   "end": 1029000,
+   "title": "The Wait",
+   "place": "The lower chamber door",
+   "time": "Night"
+  },
+  {
+   "id": "s06",
+   "start": 1029000,
+   "end": 1246000,
+   "title": "The Inspection",
+   "place": "The lower chamber",
+   "time": "Night"
+  },
+  {
+   "id": "s07",
+   "start": 1246000,
+   "end": 1459000,
+   "title": "The First Knock",
+   "place": "The lower chamber",
+   "time": "Night"
+  },
+  {
+   "id": "s08",
+   "start": 1459000,
+   "end": 1634000,
+   "title": "The Second Knock",
+   "place": "The lower chamber",
+   "time": "Night"
+  },
+  {
+   "id": "s09",
+   "start": 1634000,
+   "end": 1679000,
+   "title": "Reverence",
+   "place": "The lower chamber",
+   "time": "Night"
+  },
+  {
+   "id": "s10",
+   "start": 1679000,
+   "end": 1695000,
+   "title": "Dawn",
+   "place": "The tower",
+   "time": "Dawn"
+  }
+ ],
+ "shots": [
+  {
+   "id": "sh01",
+   "start": 18000,
+   "end": 124000,
+   "still": "FCG01_S01_0018_pillar"
+  },
+  {
+   "id": "sh02",
+   "start": 124000,
+   "end": 170000,
+   "still": "FCG01_S02_0204_fold"
+  },
+  {
+   "id": "sh03",
+   "start": 170000,
+   "end": 242000,
+   "still": "FCG01_S02_0250_lamp"
+  },
+  {
+   "id": "sh04",
+   "start": 242000,
+   "end": 337000,
+   "still": "FCG01_S02_0402_lamb"
+  },
+  {
+   "id": "sh05",
+   "start": 337000,
+   "end": 436000,
+   "still": "FCG01_S02_0537_manger"
+  },
+  {
+   "id": "sh06",
+   "start": 436000,
+   "end": 488000,
+   "still": "FCG01_S03_0716_road"
+  },
+  {
+   "id": "sh07",
+   "start": 488000,
+   "end": 506000,
+   "still": "FCG01_S03_0808_ear"
+  },
+  {
+   "id": "sh08",
+   "start": 506000,
+   "end": 541000,
+   "still": "FCG01_S03_0826_year"
+  },
+  {
+   "id": "sh09",
+   "start": 541000,
+   "end": 565000,
+   "still": "FCG01_S03_0901_still"
+  },
+  {
+   "id": "sh10",
+   "start": 565000,
+   "end": 603000,
+   "still": "FCG01_S03_0925_sarah"
+  },
+  {
+   "id": "sh11",
+   "start": 603000,
+   "end": 650000,
+   "still": "FCG01_S03_1003_census"
+  },
+  {
+   "id": "sh12",
+   "start": 650000,
+   "end": 748000,
+   "still": "FCG01_S03_1050_yoel2"
+  },
+  {
+   "id": "sh13",
+   "start": 748000,
+   "end": 759000,
+   "still": "FCG01_S04_1228_drone"
+  },
+  {
+   "id": "sh14",
+   "start": 759000,
+   "end": 793000,
+   "still": "FCG01_S04_1239_yoel"
+  },
+  {
+   "id": "sh15",
+   "start": 793000,
+   "end": 812000,
+   "still": "FCG01_S04_1313_couple"
+  },
+  {
+   "id": "sh16",
+   "start": 812000,
+   "end": 938000,
+   "still": "FCG01_S04_1332_couple2"
+  },
+  {
+   "id": "sh17",
+   "start": 938000,
+   "end": 984000,
+   "still": "FCG01_S05_1538_empty"
+  },
+  {
+   "id": "sh18",
+   "start": 984000,
+   "end": 1030000,
+   "still": "FCG01_S05_1624_wait"
+  },
+  {
+   "id": "sh19",
+   "start": 1030000,
+   "end": 1036000,
+   "still": "FCG01_S06_1710_still"
+  },
+  {
+   "id": "sh20",
+   "start": 1036000,
+   "end": 1039000,
+   "still": "FCG01_S06_1716_still"
+  },
+  {
+   "id": "sh21",
+   "start": 1039000,
+   "end": 1092000,
+   "still": "FCG01_S06_1719_verdict"
+  },
+  {
+   "id": "sh22",
+   "start": 1092000,
+   "end": 1128000,
+   "still": "FCG01_S06_1812_newborn"
+  },
+  {
+   "id": "sh23",
+   "start": 1128000,
+   "end": 1130000,
+   "still": "FCG01_S06_1848_still"
+  },
+  {
+   "id": "sh24",
+   "start": 1130000,
+   "end": 1135000,
+   "still": "FCG01_S06_1850_still"
+  },
+  {
+   "id": "sh25",
+   "start": 1135000,
+   "end": 1224000,
+   "still": "FCG01_S06_1855_still"
+  },
+  {
+   "id": "sh26",
+   "start": 1224000,
+   "end": 1264000,
+   "still": "FCG01_S06_2024_still"
+  },
+  {
+   "id": "sh27",
+   "start": 1264000,
+   "end": 1266000,
+   "still": "FCG01_S07_2104_still"
+  },
+  {
+   "id": "sh28",
+   "start": 1266000,
+   "end": 1313000,
+   "still": "FCG01_S07_2106_nativity"
+  },
+  {
+   "id": "sh29",
+   "start": 1313000,
+   "end": 1404000,
+   "still": "FCG01_S07_2153_shep1"
+  },
+  {
+   "id": "sh30",
+   "start": 1404000,
+   "end": 1453000,
+   "still": "FCG01_S07_2324_bread"
+  },
+  {
+   "id": "sh31",
+   "start": 1453000,
+   "end": 1482000,
+   "still": "FCG01_S07_2413_still"
+  },
+  {
+   "id": "sh32",
+   "start": 1482000,
+   "end": 1571000,
+   "still": "FCG01_S08_2442_shep2"
+  },
+  {
+   "id": "sh33",
+   "start": 1571000,
+   "end": 1634000,
+   "still": "FCG01_S08_2611_baby"
+  },
+  {
+   "id": "sh34",
+   "start": 1634000,
+   "end": 1649000,
+   "still": "FCG01_S09_2714_reverence"
+  },
+  {
+   "id": "sh35",
+   "start": 1649000,
+   "end": 1684000,
+   "still": "FCG01_S09_2729_still"
+  },
+  {
+   "id": "sh36",
+   "start": 1684000,
+   "end": 1695000,
+   "still": "FCG01_S10_2804_dawn"
+  }
+ ],
+ "subtitles": {
+  "en": [
+   {
+    "id": "L001",
+    "start": 10958,
+    "end": 17417,
+    "text": "Every morning I stop here, before the work, before the light."
+   },
+   {
+    "id": "L002",
+    "start": 19458,
+    "end": 27458,
+    "text": "A mother is buried on this road. She died giving her son his life, and named him for her sorrow."
+   },
+   {
+    "id": "L003",
+    "start": 40208,
+    "end": 47042,
+    "text": "His father would not let sorrow be his name. He called him son of the right hand."
+   },
+   {
+    "id": "L004",
+    "start": 49833,
+    "end": 55792,
+    "text": "I have walked past her grave to my flock, every dawn of my life."
+   },
+   {
+    "id": "L005",
+    "start": 56500,
+    "end": 58542,
+    "text": "I never asked why."
+   },
+   {
+    "id": "L006",
+    "start": 174000,
+    "end": 177708,
+    "text": "Closer with the lamp, not the flame, bring the light down here."
+   },
+   {
+    "id": "L007",
+    "start": 178333,
+    "end": 180125,
+    "text": "There. Good."
+   },
+   {
+    "id": "L008",
+    "start": 196875,
+    "end": 201875,
+    "text": "You can sleep when the lamb’s seen to. Same as me, same as the lamb."
+   },
+   {
+    "id": "L009",
+    "start": 202208,
+    "end": 205000,
+    "text": "Nobody in this fold sleeps before the work’s done."
+   },
+   {
+    "id": "L010",
+    "start": 205292,
+    "end": 209667,
+    "text": "You sleep standing up, with your eyes open. I’ve watched you."
+   },
+   {
+    "id": "L011",
+    "start": 213500,
+    "end": 216500,
+    "text": "That’s forty years of practice. Hold the light."
+   },
+   {
+    "id": "L012",
+    "start": 238500,
+    "end": 239917,
+    "text": "Is it a good one?"
+   },
+   {
+    "id": "L013",
+    "start": 240542,
+    "end": 244208,
+    "text": "You don’t call a thing good because you hope it’s good."
+   },
+   {
+    "id": "L014",
+    "start": 244583,
+    "end": 248708,
+    "text": "You call it good after you’ve looked. Every part."
+   },
+   {
+    "id": "L015",
+    "start": 249750,
+    "end": 252417,
+    "text": "Here. Give me your hand."
+   },
+   {
+    "id": "L016",
+    "start": 265958,
+    "end": 273750,
+    "text": "No spot. No scratch. No blemish anywhere. It’s perfect."
+   },
+   {
+    "id": "L017",
+    "start": 285708,
+    "end": 287208,
+    "text": "So it gets to live."
+   },
+   {
+    "id": "L018",
+    "start": 287250,
+    "end": 294125,
+    "text": "So it gets chosen. Set apart for the altar. That is a greater thing than living."
+   },
+   {
+    "id": "L019",
+    "start": 312333,
+    "end": 317833,
+    "text": "Why do we always wrap them? This one can already stand."
+   },
+   {
+    "id": "L020",
+    "start": 318208,
+    "end": 320125,
+    "text": "So it can’t bump or hurt itself."
+   },
+   {
+    "id": "L021",
+    "start": 320917,
+    "end": 325208,
+    "text": "When the priest comes down from the city to check it, it has to still be perfect."
+   },
+   {
+    "id": "L022",
+    "start": 325792,
+    "end": 327875,
+    "text": "That’s our whole job, Toviah."
+   },
+   {
+    "id": "L023",
+    "start": 328333,
+    "end": 332167,
+    "text": "Keep the perfect ones perfect until the day someone comes for them."
+   },
+   {
+    "id": "L024",
+    "start": 338250,
+    "end": 342417,
+    "text": "Comes for them? For what? Who are they for?"
+   },
+   {
+    "id": "L025",
+    "start": 350000,
+    "end": 354000,
+    "text": "For the Temple. For God."
+   },
+   {
+    "id": "L026",
+    "start": 359958,
+    "end": 364167,
+    "text": "Every lamb born under this tower is born to be given to God."
+   },
+   {
+    "id": "L027",
+    "start": 365250,
+    "end": 368667,
+    "text": "You’ve known that since the day your father brought you to me."
+   },
+   {
+    "id": "L028",
+    "start": 368708,
+    "end": 372667,
+    "text": "Why do you always stop at that stone, down on the road?"
+   },
+   {
+    "id": "L029",
+    "start": 374000,
+    "end": 376958,
+    "text": "A mother is buried there, long ago."
+   },
+   {
+    "id": "L030",
+    "start": 377792,
+    "end": 381375,
+    "text": "She died on that road, giving her son his life."
+   },
+   {
+    "id": "L031",
+    "start": 382750,
+    "end": 384083,
+    "text": "Does she have a name?"
+   },
+   {
+    "id": "L032",
+    "start": 384625,
+    "end": 389708,
+    "text": "She does, but not this morning."
+   },
+   {
+    "id": "L033",
+    "start": 397708,
+    "end": 400750,
+    "text": "And don’t give them names. I’ve told you that too."
+   },
+   {
+    "id": "L034",
+    "start": 401792,
+    "end": 406542,
+    "text": "Come on. There’s bread inside. You must be hungry."
+   },
+   {
+    "id": "L035",
+    "start": 470792,
+    "end": 473375,
+    "text": "This one. How much for this one?"
+   },
+   {
+    "id": "L036",
+    "start": 473583,
+    "end": 476083,
+    "text": "It looks fine to me. A good animal."
+   },
+   {
+    "id": "L037",
+    "start": 482583,
+    "end": 484833,
+    "text": "Feel the top of his left ear. Go on."
+   },
+   {
+    "id": "L038",
+    "start": 484875,
+    "end": 488250,
+    "text": "Feel that little notch? You wouldn’t notice it."
+   },
+   {
+    "id": "L039",
+    "start": 488333,
+    "end": 492625,
+    "text": "But the priest at the Temple gate will see it straight away and he’ll send you home."
+   },
+   {
+    "id": "L040",
+    "start": 493417,
+    "end": 496458,
+    "text": "Then you’ve paid good money for an animal God won’t take."
+   },
+   {
+    "id": "L041",
+    "start": 500542,
+    "end": 505333,
+    "text": "This one. A year old, healthy, perfect."
+   },
+   {
+    "id": "L042",
+    "start": 510958,
+    "end": 513708,
+    "text": "Sarah, mind the pail. He’ll knock it."
+   },
+   {
+    "id": "L043",
+    "start": 532083,
+    "end": 535875,
+    "text": "Every morning, every single morning I clean that floor"
+   },
+   {
+    "id": "L044",
+    "start": 535917,
+    "end": 540750,
+    "text": "and every morning one of God’s perfect creatures tips a bucket all over it."
+   },
+   {
+    "id": "L045",
+    "start": 543708,
+    "end": 546542,
+    "text": "And every morning you clean it again, Sarah."
+   },
+   {
+    "id": "L046",
+    "start": 549167,
+    "end": 553208,
+    "text": "That’s why this is the cleanest fold in Judea."
+   },
+   {
+    "id": "L047",
+    "start": 555750,
+    "end": 558750,
+    "text": "God send me ten more like you and I’d retire."
+   },
+   {
+    "id": "L048",
+    "start": 565375,
+    "end": 568000,
+    "text": "You’d be dead in a week without me and you know it."
+   },
+   {
+    "id": "L049",
+    "start": 569875,
+    "end": 571375,
+    "text": "Now move your great feet."
+   },
+   {
+    "id": "L050",
+    "start": 581292,
+    "end": 585250,
+    "text": "The price is the price. I don’t argue over what’s going to God."
+   },
+   {
+    "id": "L051",
+    "start": 616250,
+    "end": 617917,
+    "text": "You’d have charged him double."
+   },
+   {
+    "id": "L052",
+    "start": 618292,
+    "end": 622833,
+    "text": "Half these town fellows can’t tell a yearling from a two-tooth or a sound leg from a lame one."
+   },
+   {
+    "id": "L053",
+    "start": 623875,
+    "end": 625875,
+    "text": "That’s exactly why I won’t."
+   },
+   {
+    "id": "L054",
+    "start": 626333,
+    "end": 628958,
+    "text": "A man who can’t tell is a man who’s trusting me."
+   },
+   {
+    "id": "L055",
+    "start": 629792,
+    "end": 632042,
+    "text": "You don’t cheat a man for trusting you."
+   },
+   {
+    "id": "L056",
+    "start": 632125,
+    "end": 634250,
+    "text": "Not here. Not with these."
+   },
+   {
+    "id": "L057",
+    "start": 643833,
+    "end": 645583,
+    "text": "What are they writing down?"
+   },
+   {
+    "id": "L058",
+    "start": 646375,
+    "end": 651000,
+    "text": "Names. The Emperor wants every man counted in the town his family came from"
+   },
+   {
+    "id": "L059",
+    "start": 651042,
+    "end": 653167,
+    "text": "so he can tax them."
+   },
+   {
+    "id": "L060",
+    "start": 654000,
+    "end": 655917,
+    "text": "That’s why every road is full."
+   },
+   {
+    "id": "L061",
+    "start": 661167,
+    "end": 663208,
+    "text": "Rome counts sheep too."
+   },
+   {
+    "id": "L062",
+    "start": 664208,
+    "end": 666000,
+    "text": "That’s all we are to them."
+   },
+   {
+    "id": "L063",
+    "start": 666333,
+    "end": 669292,
+    "text": "A number you can shave for wool twice a year."
+   },
+   {
+    "id": "L064",
+    "start": 671583,
+    "end": 673667,
+    "text": "Let the Emperor have his list."
+   },
+   {
+    "id": "L065",
+    "start": 673708,
+    "end": 675750,
+    "text": "Toviah, leave the rope. Come here."
+   },
+   {
+    "id": "L066",
+    "start": 677833,
+    "end": 679625,
+    "text": "Put your hand on the wall."
+   },
+   {
+    "id": "L067",
+    "start": 680167,
+    "end": 682750,
+    "text": "Feel how old this stone is?"
+   },
+   {
+    "id": "L068",
+    "start": 688167,
+    "end": 690417,
+    "text": "This tower is older than Rome."
+   },
+   {
+    "id": "L069",
+    "start": 691958,
+    "end": 693333,
+    "text": "Older than anyone can remember."
+   },
+   {
+    "id": "L070",
+    "start": 693375,
+    "end": 701500,
+    "text": "Long ago, our father Jacob camped right here in its shadow."
+   },
+   {
+    "id": "L071",
+    "start": 704125,
+    "end": 708125,
+    "text": "Shepherds have looked after God’s flock for hundreds of years."
+   },
+   {
+    "id": "L072",
+    "start": 708167,
+    "end": 711500,
+    "text": "Long before your grandfather’s grandfather was born."
+   },
+   {
+    "id": "L073",
+    "start": 714833,
+    "end": 717625,
+    "text": "The Emperor will be gone and forgotten one day."
+   },
+   {
+    "id": "L074",
+    "start": 719583,
+    "end": 722583,
+    "text": "The flock will still need looking after."
+   },
+   {
+    "id": "L075",
+    "start": 769542,
+    "end": 773458,
+    "text": "There’s no room left in the town. None. Every house is packed."
+   },
+   {
+    "id": "L076",
+    "start": 773500,
+    "end": 775833,
+    "text": "Every spare room taken three families deep."
+   },
+   {
+    "id": "L077",
+    "start": 776375,
+    "end": 778833,
+    "text": "They’re turning people back out into the street."
+   },
+   {
+    "id": "L078",
+    "start": 780208,
+    "end": 783042,
+    "text": "That’s the town’s problem, not ours."
+   },
+   {
+    "id": "L079",
+    "start": 785375,
+    "end": 788750,
+    "text": "There’s a man down there asking for you by name."
+   },
+   {
+    "id": "L080",
+    "start": 788875,
+    "end": 791583,
+    "text": "Says he knows you or knew your family."
+   },
+   {
+    "id": "L081",
+    "start": 813458,
+    "end": 816375,
+    "text": "They told me at the well there was a keeper of the flock up here."
+   },
+   {
+    "id": "L082",
+    "start": 816625,
+    "end": 820125,
+    "text": "An older man from the family of David."
+   },
+   {
+    "id": "L083",
+    "start": 823875,
+    "end": 828083,
+    "text": "Half of Bethlehem can call David their grandfather if they count back far enough."
+   },
+   {
+    "id": "L084",
+    "start": 830042,
+    "end": 834375,
+    "text": "What does a man from David’s line want with an old shepherd at sundown?"
+   },
+   {
+    "id": "L085",
+    "start": 836208,
+    "end": 837500,
+    "text": "Shelter."
+   },
+   {
+    "id": "L086",
+    "start": 837667,
+    "end": 840208,
+    "text": "I came for the counting from Nazareth."
+   },
+   {
+    "id": "L087",
+    "start": 840708,
+    "end": 842875,
+    "text": "They wrote my name down an hour ago."
+   },
+   {
+    "id": "L088",
+    "start": 843250,
+    "end": 846708,
+    "text": "Now the whole town’s full of my own cousins and not one of them has room."
+   },
+   {
+    "id": "L089",
+    "start": 849042,
+    "end": 851292,
+    "text": "But my wife…"
+   },
+   {
+    "id": "L090",
+    "start": 855917,
+    "end": 857208,
+    "text": "Her baby’s coming."
+   },
+   {
+    "id": "L091",
+    "start": 857292,
+    "end": 860958,
+    "text": "Tonight, by the look of her, how long has she been riding like this, son?"
+   },
+   {
+    "id": "L092",
+    "start": 861125,
+    "end": 862458,
+    "text": "Since first light."
+   },
+   {
+    "id": "L093",
+    "start": 862708,
+    "end": 866042,
+    "text": "I’ve knocked on every door I have any right to knock on. There’s nowhere left."
+   },
+   {
+    "id": "L094",
+    "start": 866625,
+    "end": 868417,
+    "text": "I’m sorry to come to a stranger."
+   },
+   {
+    "id": "L095",
+    "start": 868542,
+    "end": 870500,
+    "text": "You were the last name anyone gave me."
+   },
+   {
+    "id": "L096",
+    "start": 879208,
+    "end": 882208,
+    "text": "It’s clean. I scrubbed it myself this morning."
+   },
+   {
+    "id": "L097",
+    "start": 882417,
+    "end": 883958,
+    "text": "Fresh straw and all."
+   },
+   {
+    "id": "L098",
+    "start": 884500,
+    "end": 887583,
+    "text": "A woman shouldn’t give birth in a doorway, Elazar."
+   },
+   {
+    "id": "L099",
+    "start": 888583,
+    "end": 891167,
+    "text": "It’s the birthing room for the flock, though."
+   },
+   {
+    "id": "L100",
+    "start": 891792,
+    "end": 893250,
+    "text": "Where the lambs are born."
+   },
+   {
+    "id": "L101",
+    "start": 896833,
+    "end": 899792,
+    "text": "You’d put a woman and a baby where we lay the offerings?"
+   },
+   {
+    "id": "L102",
+    "start": 909625,
+    "end": 912458,
+    "text": "Where better than the cleanest place I’ve got, Yoel."
+   },
+   {
+    "id": "L103",
+    "start": 912750,
+    "end": 914917,
+    "text": "Go on. Bring them in."
+   },
+   {
+    "id": "L104",
+    "start": 915167,
+    "end": 918333,
+    "text": "Sarah, fetch water and the clean cloths."
+   },
+   {
+    "id": "L105",
+    "start": 942083,
+    "end": 943958,
+    "text": "The cloths. Give them here."
+   },
+   {
+    "id": "L106",
+    "start": 954083,
+    "end": 956958,
+    "text": "My wife took two whole nights with our first."
+   },
+   {
+    "id": "L107",
+    "start": 957833,
+    "end": 959167,
+    "text": "Two."
+   },
+   {
+    "id": "L108",
+    "start": 960167,
+    "end": 962167,
+    "text": "I wore a path in the floor walking."
+   },
+   {
+    "id": "L109",
+    "start": 967042,
+    "end": 968417,
+    "text": "What are you saying?"
+   },
+   {
+    "id": "L110",
+    "start": 973667,
+    "end": 975500,
+    "text": "Words from the old law."
+   },
+   {
+    "id": "L111",
+    "start": 976625,
+    "end": 979792,
+    "text": "My father made me learn them before I could even read."
+   },
+   {
+    "id": "L112",
+    "start": 983458,
+    "end": 985167,
+    "text": "The lamb must be perfect."
+   },
+   {
+    "id": "L113",
+    "start": 985292,
+    "end": 986750,
+    "text": "No fault in it."
+   },
+   {
+    "id": "L114",
+    "start": 987667,
+    "end": 990333,
+    "text": "Keep it safe until the chosen day."
+   },
+   {
+    "id": "L115",
+    "start": 991708,
+    "end": 993250,
+    "text": "Then it is given."
+   },
+   {
+    "id": "L116",
+    "start": 994708,
+    "end": 996917,
+    "text": "I know them better than my own name."
+   },
+   {
+    "id": "L117",
+    "start": 999542,
+    "end": 1001667,
+    "text": "Why are you thinking about that now?"
+   },
+   {
+    "id": "L118",
+    "start": 1005792,
+    "end": 1008708,
+    "text": "I don’t know. It just came to me."
+   },
+   {
+    "id": "L119",
+    "start": 1009417,
+    "end": 1012500,
+    "text": "Sitting here, it just came to me."
+   },
+   {
+    "id": "L120",
+    "start": 1020750,
+    "end": 1025292,
+    "text": "There, a boy by the sound of those lungs. Elazar, it’s a boy."
+   },
+   {
+    "id": "L121",
+    "start": 1037000,
+    "end": 1038500,
+    "text": "The mother’s worn out."
+   },
+   {
+    "id": "L122",
+    "start": 1038542,
+    "end": 1041458,
+    "text": "The baby needs checking over and wrapping,"
+   },
+   {
+    "id": "L123",
+    "start": 1041500,
+    "end": 1045167,
+    "text": "and there’s no one else here who knows how. There’s no one else..."
+   },
+   {
+    "id": "L124",
+    "start": 1046833,
+    "end": 1049583,
+    "text": "Your hands, Elazar. Take him."
+   },
+   {
+    "id": "L125",
+    "start": 1050042,
+    "end": 1052292,
+    "text": "Yours are the steadiest hands on this hill."
+   },
+   {
+    "id": "L126",
+    "start": 1141000,
+    "end": 1145292,
+    "text": "Ten little fingers, ten little toes."
+   },
+   {
+    "id": "L127",
+    "start": 1161500,
+    "end": 1165292,
+    "text": "Ears, good. Eyes clear."
+   },
+   {
+    "id": "L128",
+    "start": 1165875,
+    "end": 1167917,
+    "text": "no mark on the skin,"
+   },
+   {
+    "id": "L129",
+    "start": 1167958,
+    "end": 1170917,
+    "text": "no spot, no scratch,"
+   },
+   {
+    "id": "L130",
+    "start": 1171917,
+    "end": 1174958,
+    "text": "no blemish anywhere on him."
+   },
+   {
+    "id": "L131",
+    "start": 1177542,
+    "end": 1180083,
+    "text": "He’s... he’s perfect."
+   },
+   {
+    "id": "L132",
+    "start": 1195458,
+    "end": 1197292,
+    "text": "Why has everyone gone strange?"
+   },
+   {
+    "id": "L133",
+    "start": 1197583,
+    "end": 1198833,
+    "text": "He’s a good one."
+   },
+   {
+    "id": "L134",
+    "start": 1198875,
+    "end": 1200167,
+    "text": "You said it yourself."
+   },
+   {
+    "id": "L135",
+    "start": 1200375,
+    "end": 1201667,
+    "text": "He’s perfect."
+   },
+   {
+    "id": "L136",
+    "start": 1202417,
+    "end": 1205375,
+    "text": "Yes. He’s perfect."
+   },
+   {
+    "id": "L137",
+    "start": 1206083,
+    "end": 1209667,
+    "text": "That’s... that’s exactly what frightens me, boy."
+   },
+   {
+    "id": "L138",
+    "start": 1277417,
+    "end": 1280250,
+    "text": "Who would come knocking out here at this hour of the night?"
+   },
+   {
+    "id": "L139",
+    "start": 1281208,
+    "end": 1283125,
+    "text": "We didn’t send for anyone."
+   },
+   {
+    "id": "L140",
+    "start": 1292667,
+    "end": 1294000,
+    "text": "Is he here?"
+   },
+   {
+    "id": "L141",
+    "start": 1294500,
+    "end": 1299667,
+    "text": "The baby. Was a baby born here tonight and laid in a manger?"
+   },
+   {
+    "id": "L142",
+    "start": 1302917,
+    "end": 1305458,
+    "text": "Reuel, you keep the eastern flock."
+   },
+   {
+    "id": "L143",
+    "start": 1305625,
+    "end": 1307208,
+    "text": "It’s the middle of the night, man."
+   },
+   {
+    "id": "L144",
+    "start": 1307250,
+    "end": 1309500,
+    "text": "Who’s watching your sheep? Who told you this?"
+   },
+   {
+    "id": "L145",
+    "start": 1311000,
+    "end": 1313125,
+    "text": "Nobody. Nobody told us."
+   },
+   {
+    "id": "L146",
+    "start": 1313750,
+    "end": 1317417,
+    "text": "We were out in the field, same as any night."
+   },
+   {
+    "id": "L147",
+    "start": 1318125,
+    "end": 1320208,
+    "text": "And the sky, Elazar."
+   },
+   {
+    "id": "L148",
+    "start": 1321583,
+    "end": 1325083,
+    "text": "The sky filled with light, bright as noon."
+   },
+   {
+    "id": "L149",
+    "start": 1327083,
+    "end": 1328708,
+    "text": "I put my face in the dirt."
+   },
+   {
+    "id": "L150",
+    "start": 1330375,
+    "end": 1333708,
+    "text": "A grown man in the dirt, like a child."
+   },
+   {
+    "id": "L151",
+    "start": 1337667,
+    "end": 1339542,
+    "text": "I thought it was the end of the world."
+   },
+   {
+    "id": "L152",
+    "start": 1340958,
+    "end": 1342833,
+    "text": "I thought we’d done something wrong."
+   },
+   {
+    "id": "L153",
+    "start": 1344417,
+    "end": 1345708,
+    "text": "And then a voice."
+   },
+   {
+    "id": "L154",
+    "start": 1346583,
+    "end": 1349208,
+    "text": "It said, don’t be afraid."
+   },
+   {
+    "id": "L155",
+    "start": 1349625,
+    "end": 1353083,
+    "text": "It said tonight, in the town of David,"
+   },
+   {
+    "id": "L156",
+    "start": 1353333,
+    "end": 1358250,
+    "text": "a Saviour is born. And it told us how we’d know him."
+   },
+   {
+    "id": "L157",
+    "start": 1358625,
+    "end": 1363250,
+    "text": "The voice said, wrapped in cloths, lying in a manger."
+   },
+   {
+    "id": "L158",
+    "start": 1363667,
+    "end": 1366042,
+    "text": "And the moment it said it, Elazar,"
+   },
+   {
+    "id": "L159",
+    "start": 1366167,
+    "end": 1368208,
+    "text": "we didn’t even look at each other."
+   },
+   {
+    "id": "L160",
+    "start": 1368250,
+    "end": 1369583,
+    "text": "We knew."
+   },
+   {
+    "id": "L161",
+    "start": 1370417,
+    "end": 1372875,
+    "text": "There’s only one place in all of Bethlehem"
+   },
+   {
+    "id": "L162",
+    "start": 1372917,
+    "end": 1375833,
+    "text": "where a newborn would be wrapped and laid in a manger."
+   },
+   {
+    "id": "L163",
+    "start": 1376333,
+    "end": 1377667,
+    "text": "One."
+   },
+   {
+    "id": "L164",
+    "start": 1378042,
+    "end": 1379333,
+    "text": "Here."
+   },
+   {
+    "id": "L165",
+    "start": 1381167,
+    "end": 1382458,
+    "text": "So we ran."
+   },
+   {
+    "id": "L166",
+    "start": 1389875,
+    "end": 1394083,
+    "text": "We didn’t know what you’d need for the mother. It’s not much."
+   },
+   {
+    "id": "L167",
+    "start": 1395375,
+    "end": 1397125,
+    "text": "But we hope it will be enough."
+   },
+   {
+    "id": "L168",
+    "start": 1410917,
+    "end": 1413208,
+    "text": "Come in, all of you."
+   },
+   {
+    "id": "L169",
+    "start": 1413625,
+    "end": 1416208,
+    "text": "Gently, the mother’s resting."
+   },
+   {
+    "id": "L170",
+    "start": 1416667,
+    "end": 1418000,
+    "text": "And thank you."
+   },
+   {
+    "id": "L171",
+    "start": 1418542,
+    "end": 1420250,
+    "text": "She’ll be glad of the bread."
+   },
+   {
+    "id": "L172",
+    "start": 1475625,
+    "end": 1477958,
+    "text": "The baby, born tonight,"
+   },
+   {
+    "id": "L173",
+    "start": 1478167,
+    "end": 1480750,
+    "text": "wrapped up and laid in a manger."
+   },
+   {
+    "id": "L174",
+    "start": 1481292,
+    "end": 1482583,
+    "text": "Is he here?"
+   },
+   {
+    "id": "L175",
+    "start": 1482667,
+    "end": 1483958,
+    "text": "Is he here?"
+   },
+   {
+    "id": "L176",
+    "start": 1484792,
+    "end": 1486542,
+    "text": "You saw it too."
+   },
+   {
+    "id": "L177",
+    "start": 1486958,
+    "end": 1488333,
+    "text": "The light."
+   },
+   {
+    "id": "L178",
+    "start": 1488667,
+    "end": 1495500,
+    "text": "The voice in the sky. The whole sky was full of it, Elazar."
+   },
+   {
+    "id": "L179",
+    "start": 1495875,
+    "end": 1497708,
+    "text": "How could we stay away?"
+   },
+   {
+    "id": "L180",
+    "start": 1575583,
+    "end": 1578250,
+    "text": "My whole life, I never understood why."
+   },
+   {
+    "id": "L181",
+    "start": 1578917,
+    "end": 1581292,
+    "text": "Why we kept them so perfect."
+   },
+   {
+    "id": "L182",
+    "start": 1582583,
+    "end": 1587958,
+    "text": "Why it had to be us, on this exact hill, all these hundreds of years."
+   },
+   {
+    "id": "L183",
+    "start": 1592000,
+    "end": 1593417,
+    "text": "Now I do."
+   },
+   {
+    "id": "L184",
+    "start": 1595083,
+    "end": 1597667,
+    "text": "Every lamb, every year."
+   },
+   {
+    "id": "L185",
+    "start": 1599500,
+    "end": 1603250,
+    "text": "My hands, my father’s hands, his father’s before him."
+   },
+   {
+    "id": "L186",
+    "start": 1604583,
+    "end": 1608250,
+    "text": "All of it, all this time, we were getting ready."
+   },
+   {
+    "id": "L187",
+    "start": 1609417,
+    "end": 1613583,
+    "text": "Everything that ever happened on this ground was leading to tonight."
+   },
+   {
+    "id": "L188",
+    "start": 1618125,
+    "end": 1619417,
+    "text": "Who is he for?"
+   },
+   {
+    "id": "L189",
+    "start": 1634958,
+    "end": 1638625,
+    "text": "Every other one we ever wrapped, we gave to God."
+   },
+   {
+    "id": "L190",
+    "start": 1641500,
+    "end": 1642792,
+    "text": "This time,"
+   },
+   {
+    "id": "L191",
+    "start": 1642833,
+    "end": 1644208,
+    "text": "I think"
+   },
+   {
+    "id": "L192",
+    "start": 1644875,
+    "end": 1646833,
+    "text": "God is the one giving."
+   }
+  ]
+ },
+ "placements": [
+  {
+   "id": "p001",
+   "card": "rachel",
+   "anchor": "time",
+   "start": 5000,
+   "end": 13000,
+   "scene": "s01"
+  },
+  {
+   "id": "p002",
+   "card": "road",
+   "anchor": "time",
+   "start": 430000,
+   "end": 438000,
+   "scene": "s03"
+  },
+  {
+   "id": "p003",
+   "card": "elazar",
+   "anchor": "time",
+   "start": 130000,
+   "end": 138000,
+   "scene": "s02"
+  },
+  {
+   "id": "p004",
+   "card": "dress",
+   "anchor": "time",
+   "start": 125000,
+   "end": 133000,
+   "scene": "s02"
+  },
+  {
+   "id": "p005",
+   "card": "toviah",
+   "anchor": "time",
+   "start": 172000,
+   "end": 180000,
+   "scene": "s02"
+  },
+  {
+   "id": "p006",
+   "card": "lamp",
+   "anchor": "time",
+   "start": 174000,
+   "end": 182000,
+   "scene": "s02"
+  },
+  {
+   "id": "p007",
+   "card": "ex125",
+   "anchor": "time",
+   "start": 985000,
+   "end": 993000,
+   "scene": "s05"
+  },
+  {
+   "id": "p008",
+   "card": "sehtamim",
+   "anchor": "time",
+   "start": 265000,
+   "end": 273000,
+   "scene": "s02"
+  },
+  {
+   "id": "p009",
+   "card": "sheep",
+   "anchor": "time",
+   "start": 458000,
+   "end": 466000,
+   "scene": "s03"
+  },
+  {
+   "id": "p010",
+   "card": "shekalim",
+   "anchor": "time",
+   "start": 360000,
+   "end": 368000,
+   "scene": "s02"
+  },
+  {
+   "id": "p011",
+   "card": "migdaleder",
+   "anchor": "time",
+   "start": 680000,
+   "end": 688000,
+   "scene": "s03"
+  },
+  {
+   "id": "p012",
+   "card": "fold",
+   "anchor": "time",
+   "start": 120000,
+   "end": 128000,
+   "scene": "s02"
+  },
+  {
+   "id": "p013",
+   "card": "lev2221",
+   "anchor": "time",
+   "start": 495000,
+   "end": 503000,
+   "scene": "s03"
+  },
+  {
+   "id": "p014",
+   "card": "inspection",
+   "anchor": "time",
+   "start": 482000,
+   "end": 490000,
+   "scene": "s03"
+  },
+  {
+   "id": "p015",
+   "card": "herod",
+   "anchor": "time",
+   "start": 640000,
+   "end": 648000,
+   "scene": "s03"
+  },
+  {
+   "id": "p016",
+   "card": "census",
+   "anchor": "time",
+   "start": 636000,
+   "end": 644000,
+   "scene": "s03"
+  },
+  {
+   "id": "p017",
+   "card": "bethlehem",
+   "anchor": "time",
+   "start": 769000,
+   "end": 777000,
+   "scene": "s04"
+  },
+  {
+   "id": "p018",
+   "card": "birth",
+   "anchor": "time",
+   "start": 1035000,
+   "end": 1043000,
+   "scene": "s06"
+  },
+  {
+   "id": "p019",
+   "card": "swaddling",
+   "anchor": "time",
+   "start": 1215000,
+   "end": 1223000,
+   "scene": "s06"
+  },
+  {
+   "id": "p020",
+   "card": "manger",
+   "anchor": "time",
+   "start": 938000,
+   "end": 946000,
+   "scene": "s05"
+  },
+  {
+   "id": "p021",
+   "card": "luke212",
+   "anchor": "time",
+   "start": 1359000,
+   "end": 1367000,
+   "scene": "s07"
+  },
+  {
+   "id": "p022",
+   "card": "tamid",
+   "anchor": "time",
+   "start": 1682000,
+   "end": 1690000,
+   "scene": "s10"
+  },
+  {
+   "id": "p023",
+   "card": "micah48",
+   "anchor": "time",
+   "start": 1681000,
+   "end": 1689000,
+   "scene": "s10"
+  },
+  {
+   "id": "p024",
+   "card": "targum",
+   "anchor": "time",
+   "start": 1690000,
+   "end": 1695000,
+   "scene": "s10"
+  },
+  {
+   "id": "p025",
+   "card": "sarah",
+   "anchor": "time",
+   "start": 532000,
+   "end": 540000,
+   "scene": "s03"
+  },
+  {
+   "id": "p026",
+   "card": "yosef",
+   "anchor": "time",
+   "start": 813000,
+   "end": 821000,
+   "scene": "s04"
+  },
+  {
+   "id": "p027",
+   "card": "miryam",
+   "anchor": "time",
+   "start": 792000,
+   "end": 800000,
+   "scene": "s04"
+  },
+  {
+   "id": "p028",
+   "card": "nightshepherds",
+   "anchor": "time",
+   "start": 1292000,
+   "end": 1300000,
+   "scene": "s07"
+  },
+  {
+   "id": "p029",
+   "card": "luke27",
+   "anchor": "time",
+   "start": 1250000,
+   "end": 1258000,
+   "scene": "s07"
+  },
+  {
+   "id": "p030",
+   "card": "luke210",
+   "anchor": "time",
+   "start": 1347000,
+   "end": 1355000,
+   "scene": "s07"
+  },
+  {
+   "id": "p031",
+   "card": "luke215",
+   "anchor": "time",
+   "start": 1492000,
+   "end": 1500000,
+   "scene": "s08"
+  },
+  {
+   "id": "p032",
+   "card": "luke219",
+   "anchor": "time",
+   "start": 1638000,
+   "end": 1646000,
+   "scene": "s09"
+  },
+  {
+   "id": "p033",
+   "card": "buyer",
+   "anchor": "time",
+   "start": 470000,
+   "end": 478000,
+   "scene": "s03"
+  },
+  {
+   "id": "p034",
+   "card": "yearling",
+   "anchor": "time",
+   "start": 500000,
+   "end": 508000,
+   "scene": "s03"
+  },
+  {
+   "id": "p035",
+   "card": "yoel",
+   "anchor": "time",
+   "start": 616000,
+   "end": 624000,
+   "scene": "s03"
+  },
+  {
+   "id": "p036",
+   "card": "wayjerusalem",
+   "anchor": "time",
+   "start": 480000,
+   "end": 488000,
+   "scene": "s03"
+  },
+  {
+   "id": "p037",
+   "card": "ex132",
+   "anchor": "time",
+   "start": 1036000,
+   "end": 1044000,
+   "scene": "s06"
+  },
+  {
+   "id": "p038",
+   "card": "gen228",
+   "anchor": "time",
+   "start": 1634000,
+   "end": 1642000,
+   "scene": "s09"
+  },
+  {
+   "id": "p039",
+   "card": "luke222",
+   "anchor": "time",
+   "start": 1650000,
+   "end": 1658000,
+   "scene": "s09"
+  },
+  {
+   "id": "p040",
+   "card": "elazar",
+   "anchor": "scene",
+   "scene": "s01"
+  },
+  {
+   "id": "p041",
+   "card": "lamp",
+   "anchor": "scene",
+   "scene": "s01"
+  },
+  {
+   "id": "p042",
+   "card": "migdaleder",
+   "anchor": "scene",
+   "scene": "s01"
+  },
+  {
+   "id": "p043",
+   "card": "road",
+   "anchor": "scene",
+   "scene": "s04"
+  },
+  {
+   "id": "p044",
+   "card": "yoel",
+   "anchor": "scene",
+   "scene": "s04"
+  },
+  {
+   "id": "p045",
+   "card": "elazar",
+   "anchor": "scene",
+   "scene": "s04"
+  },
+  {
+   "id": "p046",
+   "card": "sarah",
+   "anchor": "scene",
+   "scene": "s04"
+  },
+  {
+   "id": "p047",
+   "card": "elazar",
+   "anchor": "scene",
+   "scene": "s05"
+  },
+  {
+   "id": "p048",
+   "card": "yoel",
+   "anchor": "scene",
+   "scene": "s05"
+  },
+  {
+   "id": "p049",
+   "card": "sarah",
+   "anchor": "scene",
+   "scene": "s05"
+  },
+  {
+   "id": "p050",
+   "card": "sarah",
+   "anchor": "scene",
+   "scene": "s06"
+  },
+  {
+   "id": "p051",
+   "card": "elazar",
+   "anchor": "scene",
+   "scene": "s06"
+  },
+  {
+   "id": "p052",
+   "card": "sehtamim",
+   "anchor": "scene",
+   "scene": "s06"
+  },
+  {
+   "id": "p053",
+   "card": "toviah",
+   "anchor": "scene",
+   "scene": "s06"
+  },
+  {
+   "id": "p054",
+   "card": "manger",
+   "anchor": "scene",
+   "scene": "s07"
+  },
+  {
+   "id": "p055",
+   "card": "yosef",
+   "anchor": "scene",
+   "scene": "s07"
+  },
+  {
+   "id": "p056",
+   "card": "miryam",
+   "anchor": "scene",
+   "scene": "s07"
+  },
+  {
+   "id": "p057",
+   "card": "nightshepherds",
+   "anchor": "scene",
+   "scene": "s08"
+  },
+  {
+   "id": "p058",
+   "card": "elazar",
+   "anchor": "scene",
+   "scene": "s08"
+  },
+  {
+   "id": "p059",
+   "card": "swaddling",
+   "anchor": "scene",
+   "scene": "s08"
+  },
+  {
+   "id": "p060",
+   "card": "toviah",
+   "anchor": "scene",
+   "scene": "s08"
+  },
+  {
+   "id": "p061",
+   "card": "miryam",
+   "anchor": "scene",
+   "scene": "s09"
+  },
+  {
+   "id": "p062",
+   "card": "yosef",
+   "anchor": "scene",
+   "scene": "s09"
+  },
+  {
+   "id": "p063",
+   "card": "elazar",
+   "anchor": "scene",
+   "scene": "s09"
+  },
+  {
+   "id": "p064",
+   "card": "manger",
+   "anchor": "scene",
+   "scene": "s09"
+  },
+  {
+   "id": "p065",
+   "card": "migdaleder",
+   "anchor": "scene",
+   "scene": "s10"
+  }
+ ],
+ "cards": {
+  "rachel": {
+   "kind": "Place",
+   "title": "Rachel’s pillar",
+   "sub": "A grave by the road to Ephrath"
+  },
+  "road": {
+   "kind": "Geography",
+   "title": "The ridge road",
+   "sub": "Jerusalem to Bethlehem along the hills"
+  },
+  "elazar": {
+   "kind": "Person",
+   "title": "Elazar",
+   "sub": "Chief shepherd"
+  },
+  "dress": {
+   "kind": "Dress",
+   "title": "A shepherd’s clothing",
+   "sub": "Tunic, mantle, staff and bag"
+  },
+  "toviah": {
+   "kind": "Person",
+   "title": "Toviah",
+   "sub": "Elazar’s apprentice, age eleven"
+  },
+  "lamp": {
+   "kind": "Object",
+   "title": "The clay oil lamp",
+   "sub": "Light before the sun comes up"
+  },
+  "ex125": {
+   "kind": "Scripture",
+   "title": "Exodus 12:5",
+   "sub": "Your lamb shall be without blemish"
+  },
+  "sehtamim": {
+   "kind": "Word",
+   "title": "Seh tamim",
+   "sub": "A lamb without blemish"
+  },
+  "sheep": {
+   "kind": "Nature",
+   "title": "The fat-tailed sheep",
+   "sub": "The flocks of the Judean hills"
+  },
+  "shekalim": {
+   "kind": "Source",
+   "title": "Mishnah Shekalim 7:4",
+   "sub": "The animals near Migdal Eder"
+  },
+  "migdaleder": {
+   "kind": "Place",
+   "title": "Migdal Eder",
+   "sub": "The tower of the flock"
+  },
+  "fold": {
+   "kind": "Place",
+   "title": "The sheepfold",
+   "sub": "Where the flock spends the night"
+  },
+  "lev2221": {
+   "kind": "Scripture",
+   "title": "Leviticus 22:21",
+   "sub": "Perfect to be accepted"
+  },
+  "inspection": {
+   "kind": "Custom",
+   "title": "Inspecting for blemishes",
+   "sub": "A notch in the ear"
+  },
+  "herod": {
+   "kind": "Timeline",
+   "title": "Herod the Great",
+   "sub": "King of Judea under Rome"
+  },
+  "census": {
+   "kind": "Scripture",
+   "title": "Luke 2:1",
+   "sub": "A decree from Caesar Augustus"
+  },
+  "bethlehem": {
+   "kind": "Place",
+   "title": "Beit Lechem",
+   "sub": "The house of bread"
+  },
+  "birth": {
+   "kind": "Custom",
+   "title": "Birth at home",
+   "sub": "Women’s work, and the waiting men"
+  },
+  "swaddling": {
+   "kind": "Custom",
+   "title": "Swaddling",
+   "sub": "Washed, salted and wrapped"
+  },
+  "manger": {
+   "kind": "Object",
+   "title": "The stone manger",
+   "sub": "A feeding trough cut from limestone"
+  },
+  "luke212": {
+   "kind": "Scripture",
+   "title": "Luke 2:12",
+   "sub": "The sign given to the shepherds"
+  },
+  "tamid": {
+   "kind": "Word",
+   "title": "Tamid",
+   "sub": "The continual offering"
+  },
+  "micah48": {
+   "kind": "Scripture",
+   "title": "Micah 4:8",
+   "sub": "“O tower of the flock”"
+  },
+  "targum": {
+   "kind": "Source",
+   "title": "Targum on Genesis 35:21",
+   "sub": "A Jewish reading of the tower"
+  },
+  "sarah": {
+   "kind": "Person",
+   "title": "Sarah",
+   "sub": "The household’s matriarch"
+  },
+  "yosef": {
+   "kind": "Person",
+   "title": "Yosef",
+   "sub": "Joseph, from Nazareth, of the house of David"
+  },
+  "miryam": {
+   "kind": "Person",
+   "title": "Miryam",
+   "sub": "Mary, near her time"
+  },
+  "nightshepherds": {
+   "kind": "Person",
+   "title": "The shepherds of the field",
+   "sub": "Two groups, both asking for the baby in the manger"
+  },
+  "luke27": {
+   "kind": "Scripture",
+   "title": "Luke 2:7",
+   "sub": "The birth, in one verse"
+  },
+  "luke210": {
+   "kind": "Scripture",
+   "title": "Luke 2:10–11",
+   "sub": "The angel’s announcement"
+  },
+  "luke215": {
+   "kind": "Scripture",
+   "title": "Luke 2:15–16",
+   "sub": "They came, and they found"
+  },
+  "luke219": {
+   "kind": "Scripture",
+   "title": "Luke 2:19–20",
+   "sub": "Mary pondered; the shepherds returned"
+  },
+  "buyer": {
+   "kind": "Person",
+   "title": "The buyer",
+   "sub": "A pilgrim choosing an animal for the Temple"
+  },
+  "yearling": {
+   "kind": "Custom",
+   "title": "The one-year-old lamb",
+   "sub": "“Of the first year”"
+  },
+  "yoel": {
+   "kind": "Person",
+   "title": "Yoel",
+   "sub": "A shepherd of the household"
+  },
+  "wayjerusalem": {
+   "kind": "Place",
+   "title": "On the way to Jerusalem",
+   "sub": "The people, the priests and their offerings"
+  },
+  "ex132": {
+   "kind": "Scripture",
+   "title": "Exodus 13:2",
+   "sub": "The firstborn belongs to God"
+  },
+  "gen228": {
+   "kind": "Scripture",
+   "title": "Genesis 22:8",
+   "sub": "God will provide a lamb"
+  },
+  "luke222": {
+   "kind": "Scripture",
+   "title": "Luke 2:22–24",
+   "sub": "The family goes up to Jerusalem"
+  }
+ }
+}

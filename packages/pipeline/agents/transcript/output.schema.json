@@ -1,0 +1,42 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Transcript aligner output",
+ "type": "object",
+ "required": [
+  "lines"
+ ],
+ "properties": {
+  "lines": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "scriptLine",
+     "text",
+     "wordStartMs",
+     "wordEndMs"
+    ],
+    "properties": {
+     "scriptLine": {
+      "type": "string"
+     },
+     "text": {
+      "type": "string"
+     },
+     "wordStartMs": {
+      "type": "integer"
+     },
+     "wordEndMs": {
+      "type": "integer"
+     },
+     "changed": {
+      "type": "boolean"
+     },
+     "unclear": {
+      "type": "boolean"
+     }
+    }
+   }
+  }
+ }
+}

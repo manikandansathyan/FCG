@@ -1,0 +1,12 @@
+{
+ "tools": [
+  {
+   "name": "read_still",
+   "description": "read still (read-only; provided by the harness)"
+  },
+  {
+   "name": "read_card",
+   "description": "read card (read-only; provided by the harness)"
+  }
+ ]
+}

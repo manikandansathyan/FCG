@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Timed layer · reference player</title>
+<style>
+  :root{--ink:#0d0c0a;--cream:#f3ede2;--gold:#c9a45c;--mute:#9a927f;--line:rgba(243,237,226,.14)}
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--ink);color:var(--cream);font:15px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;padding:24px}
+  header{display:flex;justify-content:space-between;align-items:baseline;max-width:1200px;margin:0 auto 14px}
+  h1{font:500 20px/1.2 Georgia,serif;letter-spacing:.01em}
+  header p{color:var(--mute);font-size:13px}
+  /* The container is what goes fullscreen, so the layer always travels with the picture */
+  .player{position:relative;max-width:1200px;margin:0 auto;background:#000;aspect-ratio:16/9;overflow:hidden}
+  .player:fullscreen{max-width:none;aspect-ratio:auto}
+  video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+  .layer{position:absolute;inset:0;pointer-events:none}
+  .layer .hit{pointer-events:auto}
+  .subs{position:absolute;left:8%;right:8%;bottom:7%;text-align:center;font-size:clamp(15px,2.1vw,26px);line-height:1.3;text-shadow:0 1px 3px #000,0 0 12px rgba(0,0,0,.8);transition:right .25s}
+  .player.paused .subs{right:44%}
+  .hotspot{position:absolute;z-index:1;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;opacity:0;transition:opacity .3s}
+  .hotspot.on{opacity:1}
+  .hotspot i{width:12px;height:12px;border:1.5px solid var(--gold);border-radius:50%;background:rgba(201,164,92,.25);box-shadow:0 0 0 6px rgba(201,164,92,.12)}
+  .hotspot span{font-size:12px;background:rgba(13,12,10,.72);padding:3px 8px;border-left:2px solid var(--gold)}
+  .xray{position:absolute;top:0;right:0;bottom:0;width:40%;background:linear-gradient(90deg,rgba(13,12,10,.82),rgba(13,12,10,.96));border-left:1px solid var(--line);padding:22px 22px 70px;overflow:auto;transform:translateX(100%);transition:transform .3s}
+  .player.paused .xray{transform:none}
+  .xray small{color:var(--gold);letter-spacing:.12em;text-transform:uppercase;font-size:11px}
+  .xray h2{font:500 22px/1.2 Georgia,serif;margin:4px 0 2px}
+  .xray .meta{color:var(--mute);font-size:13px;margin-bottom:14px}
+  .xray h3{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:16px 0 6px;font-weight:600}
+  .card{padding:9px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:86px 1fr;gap:10px}
+  .card b{font-weight:600;display:block}
+  .card em{font-style:normal;color:var(--mute);font-size:13px}
+  .card .k{font-size:11px;color:var(--gold);text-transform:uppercase;letter-spacing:.08em;padding-top:3px}
+  .card.now b::after{content:" · on screen";color:var(--gold);font-weight:400;font-size:12px}
+  .controls{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;display:flex;gap:12px;align-items:center;background:linear-gradient(0deg,rgba(0,0,0,.75),transparent)}
+  .controls button{background:none;border:1px solid var(--line);color:var(--cream);padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}
+  .bar{position:relative;flex:1;height:22px;cursor:pointer}
+  .bar::before{content:"";position:absolute;left:0;right:0;top:10px;height:2px;background:var(--line)}
+  .bar .fill{position:absolute;left:0;top:10px;height:2px;background:var(--cream)}
+  .bar .scene{position:absolute;top:6px;width:1px;height:10px;background:var(--mute)}
+  .bar .mk{position:absolute;top:8px;width:6px;height:6px;margin-left:-3px;background:var(--gold);transform:rotate(45deg)}
+  .clock{font:12px ui-monospace,Menlo,monospace;color:var(--mute);min-width:120px;text-align:right}
+  .hud{position:absolute;top:12px;left:12px;font:11px/1.55 ui-monospace,Menlo,monospace;background:rgba(0,0,0,.72);border:1px solid var(--line);padding:8px 10px;white-space:pre;display:none}
+  .player.debug .hud{display:block}
+  .notes{max-width:1200px;margin:18px auto 0;color:var(--mute);font-size:13px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .notes b{color:var(--cream);font-weight:600}
+  kbd{font:11px ui-monospace,Menlo,monospace;border:1px solid var(--line);padding:0 5px}
+</style>
+</head>
+<body>
+<header>
+  <h1>The Tower of the Flock · timed layer reference player</h1>
+  <p><kbd>Space</kbd> play / pause · <kbd>←</kbd><kbd>→</kbd> one frame · <kbd>D</kbd> debug · <kbd>F</kbd> fullscreen</p>
+</header>
+
+<div class="player" id="player">
+  <video id="video" playsinline preload="auto"></video>
+  <div class="layer" id="layer">
+    <div id="hotspots"></div>
+    <div class="subs" id="subs" aria-live="polite"></div>
+    <aside class="xray hit" id="xray"></aside>
+    <div class="hud" id="hud"></div>
+  </div>
+  <div class="controls">
+    <button id="playBtn">Play</button>
+    <div class="bar" id="bar"><div class="fill" id="fill"></div></div>
+    <div class="clock" id="clock">00:00:00:00</div>
+    <button id="fsBtn">Full screen</button>
+  </div>
+</div>
+
+<div class="notes">
+  <div><b>One clock.</b> Every overlay decision reads the time of the frame actually on screen (<code>requestVideoFrameCallback</code> → <code>mediaTime</code>). No timers anywhere.</div>
+  <div><b>Stateless lookups.</b> Any frame's overlay is computed from the time alone with a binary search, so seeking, scrubbing and frame-stepping are always correct.</div>
+  <div><b>Two placement kinds.</b> <i>Timed</i> placements show a marker on the bar and, on pause, a hotspot on the picture; <i>scene-wide</i> placements appear only in that scene's pause panel.</div>
+</div>
+
+<script src="/media/hls.min.js"></script>
+<script>
+(async () => {
+const TL = await (await fetch('timeline.json')).json();
+const FPS = TL.fps, FRAME = 1000 / FPS;
+const $ = id => document.getElementById(id);
+const video = $('video'), player = $('player');
+
+/* ---------- 1. Load the stream ---------- */
+const SRC = '/media/film/film.txt';
+if (video.canPlayType('application/vnd.apple.mpegurl')) video.src = SRC;
+else if (window.Hls && Hls.isSupported()) { const h = new Hls(); h.loadSource(SRC); h.attachMedia(video); }
+
+/* ---------- 2. Lookups: binary search over arrays sorted by start ---------- */
+// Last item whose start <= t. Returns it only if t < end.
+function activeOne(arr, t) {
+  let lo = 0, hi = arr.length - 1, k = -1;
+  while (lo <= hi) { const m = (lo + hi) >> 1; if (arr[m].start <= t) { k = m; lo = m + 1; } else hi = m - 1; }
+  return k >= 0 && t < arr[k].end ? arr[k] : null;
+}
+// All items active at t (placements may overlap). Scan back from the last start <= t.
+function activeAll(arr, t) {
+  let lo = 0, hi = arr.length - 1, k = -1;
+  while (lo <= hi) { const m = (lo + hi) >> 1; if (arr[m].start <= t) { k = m; lo = m + 1; } else hi = m - 1; }
+  const out = [];
+  for (let i = k; i >= 0 && t - arr[i].start < 60000; i--) if (t < arr[i].end) out.push(arr[i]);
+  return out.reverse();
+}
+
+const lang = 'en';
+const lines = TL.subtitles[lang];
+const timed = TL.placements.filter(p => p.anchor === 'time').sort((a, b) => a.start - b.start);
+const sceneById = Object.fromEntries(TL.scenes.map(s => [s.id, s]));
+
+/* ---------- 3. Hotspot positions: fractions of the real picture rectangle ---------- */
+function pictureRect() {
+  const W = video.clientWidth, H = video.clientHeight;
+  const vw = video.videoWidth || 16, vh = video.videoHeight || 9;
+  const s = Math.min(W / vw, H / vh);           // object-fit: contain
+  const w = vw * s, h = vh * s;
+  return { left: (W - w) / 2, top: (H - h) / 2, width: w, height: h };
+}
+let rect = pictureRect();
+new ResizeObserver(() => { rect = pictureRect(); lastKey.hot = null; }).observe(video);
+video.addEventListener('loadedmetadata', () => { rect = pictureRect(); });
+
+/* ---------- 4. Render only when the active set changes ---------- */
+const lastKey = { sub: null, hot: null };
+let renders = 0;
+
+function render(t) {
+  const line = activeOne(lines, t);
+  const subKey = line ? line.id : '';
+  if (subKey !== lastKey.sub) { $('subs').textContent = line ? line.text : ''; lastKey.sub = subKey; renders++; }
+
+  const act = activeAll(timed, t);
+  // Cards appear only on pause (decision of 7 Dec 2026): during play nothing pops up.
+  const shown = video.paused ? act : [];
+  const hotKey = shown.map(p => p.id).join(',');
+  if (hotKey !== lastKey.hot) {
+    // Demo layout: the spec stores {x,y} per placement; here we stack them on the left third.
+    $('hotspots').innerHTML = shown.map((p, i) => {
+      const x = rect.left + 0.08 * rect.width + 6, y = rect.top + (0.16 + i * 0.08) * rect.height;
+      return `<div class="hotspot on" style="left:${x}px;top:${y}px;transform:translate(0,-50%)"><i></i><span>${TL.cards[p.card].title}</span></div>`;
+    }).join('');
+    lastKey.hot = hotKey; renders++;
+  }
+  return { line, act };
+}
+
+/* ---------- 5. The loop: one tick per presented frame ---------- */
+let source = 'requestVideoFrameCallback', frames = 0, lastT = 0;
+function hud(t, r) {
+  if (!player.classList.contains('debug')) return;
+  const sc = TL.scenes.find(s => t >= s.start && t < s.end);
+  const sh = activeOne(TL.shots, t);
+  $('hud').textContent =
+`clock      ${source}
+t          ${t} ms
+frame      ${Math.round(t / FRAME)}  (${FPS} fps)
+scene      ${sc ? sc.id + '  ' + sc.title : '-'}
+shot       ${sh ? sh.id : '-'}
+subtitle   ${r.line ? r.line.id : '-'}
+on screen  ${r.act.map(p => p.id + ':' + p.card).join(' ') || '-'}
+ticks      ${frames}   DOM updates ${renders}`;
+}
+function tick(now, meta) {
+  const t = Math.round(meta.mediaTime * 1000);
+  lastT = t; frames++;
+  hud(t, render(t));
+  video.requestVideoFrameCallback(tick);
+}
+if ('requestVideoFrameCallback' in HTMLVideoElement.prototype) video.requestVideoFrameCallback(tick);
+else {
+  source = 'requestAnimationFrame (fallback)';
+  const raf = () => { const t = Math.round(video.currentTime * 1000); lastT = t; frames++; hud(t, render(t)); requestAnimationFrame(raf); };
+  requestAnimationFrame(raf);
+}
+// rVFC does not fire while paused, so a seek while paused is redrawn here.
+video.addEventListener('seeked', () => { const t = Math.round(video.currentTime * 1000); lastT = t; hud(t, render(t)); if (video.paused) openXray(t); });
+
+/* ---------- 6. Pause panel (X-Ray): the scene that contains t ---------- */
+function openXray(t) {
+  const sc = TL.scenes.find(s => t >= s.start && t < s.end) || TL.scenes[TL.scenes.length - 1];
+  const inScene = TL.placements.filter(p => p.scene === sc.id);
+  const nowIds = new Set(activeAll(timed, t).map(p => p.card));
+  const seen = new Set(), list = [];
+  [...inScene.filter(p => nowIds.has(p.card)), ...inScene.filter(p => p.anchor === 'time'), ...inScene].forEach(p => {
+    if (!seen.has(p.card)) { seen.add(p.card); list.push(p); }
+  });
+  const row = p => { const c = TL.cards[p.card];
+    return `<div class="card ${nowIds.has(p.card) ? 'now' : ''}"><div class="k">${c.kind}</div><div><b>${c.title}</b><em>${c.sub}</em></div></div>`; };
+  $('xray').innerHTML = `<small>Scene ${sc.id.slice(1)} · ${tc(sc.start)}</small><h2>${sc.title}</h2>
+    <div class="meta">${sc.place} · ${sc.time}</div><h3>In this scene · ${list.length}</h3>${list.map(row).join('')}`;
+  player.classList.add('paused');
+}
+video.addEventListener('pause', () => { const t = Math.round(video.currentTime * 1000); render(t); openXray(t); });
+video.addEventListener('play', () => { player.classList.remove('paused'); render(lastT); });
+
+/* ---------- 7. Controls ---------- */
+const tc = ms => { const f = Math.round(ms / FRAME), s = Math.floor(f / FPS);
+  return [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60, f % FPS].map(n => String(n).padStart(2, '0')).join(':'); };
+const bar = $('bar'), D = TL.durationMs;
+bar.innerHTML += TL.scenes.map(s => `<div class="scene" style="left:${s.start / D * 100}%"></div>`).join('')
+  + timed.map(p => `<div class="mk" style="left:${p.start / D * 100}%" title="${TL.cards[p.card].title}"></div>`).join('');
+setInterval(() => { $('fill').style.width = (lastT / D * 100) + '%'; $('clock').textContent = tc(lastT); $('playBtn').textContent = video.paused ? 'Play' : 'Pause'; }, 100); // display only, never used for timing
+bar.addEventListener('click', e => { const r = bar.getBoundingClientRect(); video.currentTime = (e.clientX - r.left) / r.width * D / 1000; });
+const toggle = () => video.paused ? video.play() : video.pause();
+$('playBtn').onclick = toggle;
+const fs = () => document.fullscreenElement ? document.exitFullscreen() : player.requestFullscreen();
+$('fsBtn').onclick = fs;
+const step = n => { video.pause(); const f = Math.round(video.currentTime * FPS) + n; video.currentTime = (f + 0.5) / FPS; };
+addEventListener('keydown', e => {
+  if (e.key === ' ') { e.preventDefault(); toggle(); }
+  else if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1);
+  else if (e.key === 'd' || e.key === 'D') { player.classList.toggle('debug'); hud(lastT, render(lastT)); }
+  else if (e.key === 'f' || e.key === 'F') fs();
+});
+window.__TL = TL;
+})();
+</script>
+</body>
+</html>

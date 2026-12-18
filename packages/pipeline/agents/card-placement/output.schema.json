@@ -1,0 +1,52 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Card placer output",
+ "type": "object",
+ "required": [
+  "placements"
+ ],
+ "properties": {
+  "placements": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "card",
+     "anchor",
+     "reason"
+    ],
+    "properties": {
+     "card": {
+      "type": "string"
+     },
+     "anchor": {
+      "enum": [
+       "line",
+       "shot",
+       "scene",
+       "time"
+      ]
+     },
+     "line": {
+      "type": "string"
+     },
+     "shot": {
+      "type": "string"
+     },
+     "scene": {
+      "type": "string"
+     },
+     "startMs": {
+      "type": "integer"
+     },
+     "endMs": {
+      "type": "integer"
+     },
+     "reason": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
+}

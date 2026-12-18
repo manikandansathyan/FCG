@@ -1,0 +1,40 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "QA reviewer output",
+ "type": "object",
+ "required": [
+  "pass",
+  "issues"
+ ],
+ "properties": {
+  "pass": {
+   "type": "boolean"
+  },
+  "issues": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "where",
+     "what",
+     "severity"
+    ],
+    "properties": {
+     "where": {
+      "type": "string"
+     },
+     "what": {
+      "type": "string"
+     },
+     "severity": {
+      "enum": [
+       "block",
+       "fix",
+       "note"
+      ]
+     }
+    }
+   }
+  }
+ }
+}

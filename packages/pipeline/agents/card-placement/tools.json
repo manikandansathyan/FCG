@@ -1,0 +1,20 @@
+{
+ "tools": [
+  {
+   "name": "read_cards",
+   "description": "read cards (read-only; provided by the harness)"
+  },
+  {
+   "name": "read_subtitles",
+   "description": "read subtitles (read-only; provided by the harness)"
+  },
+  {
+   "name": "read_scenes",
+   "description": "read scenes (read-only; provided by the harness)"
+  },
+  {
+   "name": "read_still",
+   "description": "read still (read-only; provided by the harness)"
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "English subtitle writer output",
+ "type": "object",
+ "required": [
+  "subtitles"
+ ],
+ "properties": {
+  "subtitles": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "text",
+     "firstWord",
+     "lastWord"
+    ],
+    "properties": {
+     "text": {
+      "type": "string"
+     },
+     "firstWord": {
+      "type": "integer"
+     },
+     "lastWord": {
+      "type": "integer"
+     },
+     "scripture": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
+}

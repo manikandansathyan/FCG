@@ -1,0 +1,8 @@
+{
+ "tools": [
+  {
+   "name": "read_glossary",
+   "description": "read glossary (read-only; provided by the harness)"
+  }
+ ]
+}

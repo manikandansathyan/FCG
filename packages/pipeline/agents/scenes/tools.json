@@ -1,0 +1,16 @@
+{
+ "tools": [
+  {
+   "name": "read_scene_markers",
+   "description": "read scene markers (read-only; provided by the harness)"
+  },
+  {
+   "name": "read_script",
+   "description": "read script (read-only; provided by the harness)"
+  },
+  {
+   "name": "read_still",
+   "description": "read still (read-only; provided by the harness)"
+  }
+ ]
+}

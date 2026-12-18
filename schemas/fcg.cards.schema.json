@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "fcg.cards/1",
+  "title": "The First Century Genesis cards (one film, one language)",
+  "description": "What a card says. Written once, approved by Dr. Victoria Sarvadi, placed in time by the timeline file. One file per language with the same ids (cards.en.json, cards.es.json…). Holds no times.",
+  "type": "object",
+  "required": ["schema", "film", "lang", "cards"],
+  "properties": {
+    "schema": { "const": "fcg.cards/1" },
+    "film": { "type": "string" },
+    "lang": { "type": "string", "description": "BCP 47 code: en, es, hi…" },
+    "cards": { "type": "object", "additionalProperties": { "$ref": "#/$defs/card" } }
+  },
+  "$defs": {
+    "card": {
+      "type": "object", "required": ["kind", "title"],
+      "properties": {
+        "kind": { "type": "string", "description": "Seen in Film 1: Place, Geography, Person, Dress, Object, Scripture, Word, Nature, Source, Custom, Timeline" },
+        "title": { "type": "string" },
+        "sub": { "type": "string", "description": "One line under the title in the pause panel" },
+        "thumb": { "type": "object", "properties": { "img": { "type": "string" }, "z": { "type": "string" }, "pos": { "type": "string" } } },
+        "glyph": { "type": "string", "description": "Hebrew letter shown for Word cards" },
+        "overview": { "type": "array", "items": { "type": "string" }, "description": "Paragraphs of the opened card" },
+        "onscreen": { "type": "string", "description": "What the viewer sees at this moment" },
+        "sources": { "type": "array", "items": { "type": "object", "required": ["ref", "text"],
+          "properties": { "ref": { "type": "string" }, "ctx": { "type": "string" }, "text": { "type": "string" },
+            "translation": { "type": "string", "description": "BSB for English Scripture; a licensed Bible per language" },
+            "machineTranslated": { "const": false, "description": "Scripture is never machine-translated; true fails validation" } } } }
+      }
+    }
+  }
+}

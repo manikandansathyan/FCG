@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "fcg.timeline/1",
+  "title": "The First Century Genesis timeline (one film)",
+  "description": "When things happen in a film. All times are whole milliseconds from the first frame of the streamed master, snapped to 24 fps frames. Holds no card text: placements point at card ids in the cards file.",
+  "type": "object",
+  "required": ["schema", "film", "version", "fps", "durationMs", "scenes", "subtitles", "placements"],
+  "properties": {
+    "schema": { "const": "fcg.timeline/1" },
+    "film": { "type": "string", "description": "Film id, e.g. tower" },
+    "version": { "type": "integer", "minimum": 1, "description": "Increases on every publish; the CDN folder is /films/<film>/v<version>/" },
+    "fps": { "const": 24 },
+    "durationMs": { "type": "integer", "minimum": 1 },
+    "zeroPoint": { "type": "string" },
+    "scenes": { "type": "array", "items": { "$ref": "#/$defs/scene" }, "description": "Cover the whole film in order, no gaps or overlaps" },
+    "shots": { "type": "array", "items": { "$ref": "#/$defs/shot" } },
+    "subtitles": {
+      "type": "object",
+      "description": "Keyed by language code (en, es, hi…). Every language uses the English line ids.",
+      "additionalProperties": { "type": "array", "items": { "$ref": "#/$defs/line" } }
+    },
+    "placements": { "type": "array", "items": { "$ref": "#/$defs/placement" } }
+  },
+  "$defs": {
+    "ms": { "type": "integer", "minimum": 0 },
+    "scene": {
+      "type": "object", "required": ["id", "start", "end", "title"],
+      "properties": { "id": { "type": "string", "pattern": "^s\\d{2,}$" }, "start": { "$ref": "#/$defs/ms" }, "end": { "$ref": "#/$defs/ms" },
+        "title": { "type": "string" }, "place": { "type": "string" }, "time": { "type": "string" } }
+    },
+    "shot": {
+      "type": "object", "required": ["id", "start", "end"],
+      "properties": { "id": { "type": "string", "pattern": "^sh\\d{2,}$" }, "start": { "$ref": "#/$defs/ms" }, "end": { "$ref": "#/$defs/ms" },
+        "still": { "type": "string", "description": "Image name, e.g. FCG01_S02_0402_lamb" } }
+    },
+    "line": {
+      "type": "object", "required": ["id", "start", "end", "text"],
+      "properties": { "id": { "type": "string", "pattern": "^L\\d{3,}$" }, "start": { "$ref": "#/$defs/ms" }, "end": { "$ref": "#/$defs/ms" },
+        "text": { "type": "string", "description": "Up to 2 rows of 42 characters, joined with \\n" },
+        "scripture": { "type": "string", "description": "Optional reference when the line quotes Scripture; such lines are never machine-translated" } }
+    },
+    "placement": {
+      "type": "object", "required": ["id", "card", "anchor"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^p\\d{3,}$" },
+        "card": { "type": "string", "description": "A key in the cards file" },
+        "anchor": { "enum": ["time", "line", "shot", "scene"] },
+        "start": { "$ref": "#/$defs/ms" }, "end": { "$ref": "#/$defs/ms" },
+        "line": { "type": "string" }, "shot": { "type": "string" }, "scene": { "type": "string" },
+        "hotspot": { "type": "object", "required": ["x", "y"], "description": "Point on the picture as fractions (0–1) of its width and height",
+          "properties": { "x": { "type": "number", "minimum": 0, "maximum": 1 }, "y": { "type": "number", "minimum": 0, "maximum": 1 } } }
+      },
+      "allOf": [
+        { "if": { "properties": { "anchor": { "const": "time" } } }, "then": { "required": ["start", "end"] } },
+        { "if": { "properties": { "anchor": { "const": "line" } } }, "then": { "required": ["line"] } },
+        { "if": { "properties": { "anchor": { "const": "shot" } } }, "then": { "required": ["shot"] } },
+        { "if": { "properties": { "anchor": { "const": "scene" } } }, "then": { "required": ["scene"] } }
+      ]
+    }
+  }
+}

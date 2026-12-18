@@ -1,0 +1,2079 @@
+{
+ "schema": "fcg.cards/1",
+ "film": "tower",
+ "lang": "en",
+ "note": "Generated from the Studio bundle. Written text here is approved by Dr. Victoria Sarvadi before publishing.",
+ "cards": {
+  "rachel": {
+   "kind": "Place",
+   "title": "Rachel’s pillar",
+   "sub": "A grave by the road to Ephrath",
+   "thumb": {
+    "img": "FCG01_stone",
+    "z": "cover",
+    "pos": "40% 60%"
+   },
+   "overview": [
+    "Rachel, the wife Jacob loved most, died giving birth on the road and was buried where she fell. A standing stone marked the place.",
+    "Her story of a birth, a road and grief is where this film chooses to begin. Elazar always stops at the stone, and no one in the film speaks her name."
+   ],
+   "onscreen": "Elazar stands alone at a rough stone pillar before dawn, and adds one small stone to the heap.",
+   "sources": [
+    {
+     "ref": "Genesis 35:18–20 (KJV)",
+     "ctx": "Rachel’s last moments. She names her newborn; Jacob gives him another name, then buries her.",
+     "text": "And it came to pass, as her soul was in departing, (for she died) that she called his name Ben-oni: but his father called him Benjamin. And Rachel died, and was buried in the way to Ephrath, which is Bethlehem. And Jacob set a pillar upon her grave: that is the pillar of Rachel’s grave unto this day."
+    },
+    {
+     "ref": "Jeremiah 31:15 (KJV)",
+     "ctx": "Centuries later, as Judah faces exile, the prophet pictures Rachel mourning her lost descendants.",
+     "text": "Thus saith the LORD; A voice was heard in Ramah, lamentation, and bitter weeping; Rahel weeping for her children refused to be comforted for her children, because they were not."
+    }
+   ],
+   "details": [
+    [
+     "Marker in Genesis",
+     "A standing stone (matzevah), not the later domed building"
+    ],
+    [
+     "Traditional site",
+     "North of Bethlehem, beside the road from Jerusalem"
+    ],
+    [
+     "Ben-oni",
+     "“Son of my sorrow”"
+    ],
+    [
+     "Binyamin",
+     "“Son of the right hand”"
+    ]
+   ],
+   "ask": [
+    "Read Genesis 35:18. What does Rachel name her son, and what does Jacob name him?"
+   ],
+   "article": "rachel",
+   "rel": [
+    "road",
+    "migdaleder"
+   ],
+   "convo": [
+    [
+     "Toviah",
+     "Why do you always stop at that stone? Down on the road."
+    ],
+    [
+     "Elazar",
+     "A mother is buried there. Long ago. She died on that road, giving her son his life."
+    ],
+    [
+     "Toviah",
+     "Does she have a name?"
+    ],
+    [
+     "Elazar",
+     "She does. But not this morning."
+    ]
+   ]
+  },
+  "road": {
+   "kind": "Geography",
+   "title": "The ridge road",
+   "sub": "Jerusalem to Bethlehem along the hills",
+   "thumb": {
+    "img": "FCG01_S04_1228_drone",
+    "z": "cover",
+    "pos": "55% 55%"
+   },
+   "overview": [
+    "The main road south from Jerusalem followed the ridge of the Judean hills, the high ground between the coastal plain and the wilderness.",
+    "Bethlehem lies close to this route. In the film, the census has filled this road with families coming to be counted."
+   ],
+   "onscreen": "People crowd the ridge road on foot, with donkeys and carts, all coming to be counted. Later, a drone shot shows the whole road full of travellers heading for Bethlehem.",
+   "sources": [
+    {
+     "ref": "Genesis 35:16 (KJV)",
+     "ctx": "Jacob’s family is travelling this same stretch of country when Rachel’s labour begins.",
+     "text": "And they journeyed from Bethel; and there was but a little way to come to Ephrath: and Rachel travailed, and she had hard labour."
+    }
+   ],
+   "details": [
+    [
+     "Bethlehem to Jerusalem",
+     "About 9 km (6 miles)"
+    ],
+    [
+     "Walking time",
+     "About two hours"
+    ],
+    [
+     "Elevation at Bethlehem",
+     "About 775 m (2,540 ft)"
+    ],
+    [
+     "Dead Sea",
+     "About 25 km east, 430 m below sea level"
+    ],
+    [
+     "Rainy season",
+     "Roughly November to March"
+    ]
+   ],
+   "ask": [
+    "According to Genesis 35:16, where had the family come from, and where were they heading?"
+   ],
+   "article": "land",
+   "rel": [
+    "rachel",
+    "bethlehem"
+   ]
+  },
+  "elazar": {
+   "kind": "Person",
+   "title": "Elazar",
+   "sub": "Chief shepherd",
+   "thumb": {
+    "img": "FCG01_S03_0808_ear",
+    "z": "240%",
+    "pos": "20% 25%"
+   },
+   "overview": [
+    "Elazar is the chief shepherd of a household raising lambs near Migdal Eder. He has inspected lambs all his life, as his father did before him.",
+    "He is built from what the sources say about shepherds near Bethlehem, not from any recorded person."
+   ],
+   "onscreen": "",
+   "sources": [],
+   "details": [
+    [
+     "Role",
+     "Chief shepherd"
+    ],
+    [
+     "Household",
+     "Sarah, Yoel, Toviah and other shepherds"
+    ],
+    [
+     "Name",
+     "“God has helped”"
+    ]
+   ],
+   "ask": [],
+   "rel": [
+    "toviah",
+    "inspection"
+   ],
+   "composite": true,
+   "convo": [
+    [
+     "Toviah",
+     "Is it a good one?"
+    ],
+    [
+     "Elazar",
+     "You don’t call a thing good because you hope it’s good. You call it good after you’ve looked. Every part."
+    ]
+   ]
+  },
+  "dress": {
+   "kind": "Dress",
+   "title": "A shepherd’s clothing",
+   "sub": "Tunic, mantle, staff and bag",
+   "thumb": {
+    "img": "FCG01_S07_2324_bread",
+    "z": "240%",
+    "pos": "44% 35%"
+   },
+   "overview": [
+    "A working man wore a belted tunic, tucked up for work, under a heavy mantle that doubled as his blanket at night.",
+    "Natural wool comes in cream, brown and grey, and the film keeps its shepherds mostly in those colours."
+   ],
+   "onscreen": "Elazar wears a pale tunic and a worn brown mantle with a blue band. Toviah’s tunic is plainer, with no blue.",
+   "sources": [
+    {
+     "ref": "Exodus 22:26–27 (KJV)",
+     "ctx": "A law protecting the poor: a cloak taken as security for a loan must be returned by sunset, because it is also his bed.",
+     "text": "If thou at all take thy neighbour’s raiment to pledge, thou shalt deliver it unto him by that the sun goeth down: For that is his covering only, it is his raiment for his skin: wherein shall he sleep? and it shall come to pass, when he crieth unto me, that I will hear; for I am gracious."
+    },
+    {
+     "ref": "Numbers 15:38 (KJV)",
+     "ctx": "God commands fringes on garments as a reminder of the commandments. This “ribband of blue” is behind the blue in the film.",
+     "text": "Speak unto the children of Israel, and bid them that they make them fringes in the borders of their garments throughout their generations, and that they put upon the fringe of the borders a ribband of blue:"
+    },
+    {
+     "ref": "Deuteronomy 22:11 (KJV)",
+     "ctx": "A law on everyday clothing: wool and linen are not to be woven together.",
+     "text": "Thou shalt not wear a garment of divers sorts, as of woollen and linen together."
+    },
+    {
+     "ref": "1 Samuel 17:40 (KJV)",
+     "ctx": "David, a shepherd, prepares to face Goliath with the ordinary kit of his trade.",
+     "text": "And he took his staff in his hand, and chose him five smooth stones out of the brook, and put them in a shepherd’s bag which he had, even in a scrip; and his sling was in his hand: and he drew near to the Philistine."
+    }
+   ],
+   "details": [
+    [
+     "Tunic",
+     "Ketonet: wool or linen, belted"
+    ],
+    [
+     "Mantle",
+     "Simlah: heavy wool"
+    ],
+    [
+     "Fringes",
+     "Tzitzit, on the four corners"
+    ],
+    [
+     "Footwear",
+     "Leather sandals"
+    ]
+   ],
+   "ask": [
+    "In Exodus 22:26–27, why must a poor man’s cloak be returned before sunset?"
+   ],
+   "back": "making",
+   "rel": [
+    "elazar",
+    "lamp"
+   ]
+  },
+  "toviah": {
+   "kind": "Person",
+   "title": "Toviah",
+   "sub": "Elazar’s apprentice, age eleven",
+   "thumb": {
+    "img": "FCG01_toviah",
+    "z": "200%",
+    "pos": "62% 35%"
+   },
+   "overview": [
+    "Toviah is learning the work by hand, as boys learned a family trade.",
+    "He asks what a viewer would ask, and he is beside Elazar at every important moment."
+   ],
+   "onscreen": "",
+   "sources": [],
+   "details": [
+    [
+     "Age",
+     "Eleven"
+    ],
+    [
+     "Role",
+     "Apprentice shepherd"
+    ],
+    [
+     "Name",
+     "“God is good”"
+    ]
+   ],
+   "ask": [],
+   "rel": [
+    "elazar",
+    "lamp"
+   ],
+   "composite": true,
+   "convo": [
+    [
+     "Elazar",
+     "You can sleep when the lamb’s seen to. Same as me. Same as the lamb. Nobody in this fold sleeps before the work’s done."
+    ],
+    [
+     "Toviah",
+     "You sleep standing up. With your eyes open. I’ve watched you."
+    ],
+    [
+     "Elazar",
+     "That’s forty years of practice. Hold the light."
+    ]
+   ]
+  },
+  "lamp": {
+   "kind": "Object",
+   "title": "The clay oil lamp",
+   "sub": "Light before the sun comes up",
+   "thumb": {
+    "img": "FCG01_S02_0402_lamb",
+    "z": "280%",
+    "pos": "42% 58%"
+   },
+   "overview": [
+    "Homes were lit by small clay lamps burning olive oil through a flax wick.",
+    "In Herod’s time a wheel-made type with a knife-trimmed nozzle was common in Judea."
+   ],
+   "onscreen": "A small clay lamp burns at the grave before dawn, and is later held low over a newborn lamb.",
+   "sources": [
+    {
+     "ref": "Luke 15:8 (KJV)",
+     "ctx": "In Yeshua’s parable, a woman lights a lamp (“candle” here) to search her house for one lost coin. A lamp was what you used to look closely.",
+     "text": "Either what woman having ten pieces of silver, if she lose one piece, doth not light a candle, and sweep the house, and seek diligently till she find it?"
+    }
+   ],
+   "details": [
+    [
+     "Material",
+     "Fired clay"
+    ],
+    [
+     "Fuel",
+     "Olive oil"
+    ],
+    [
+     "Wick",
+     "Flax"
+    ],
+    [
+     "Type",
+     "The “Herodian” lamp"
+    ]
+   ],
+   "ask": [
+    "In Luke 15:8, what does the woman do to find what she has lost?"
+   ],
+   "rel": [
+    "toviah",
+    "dress"
+   ]
+  },
+  "ex125": {
+   "kind": "Scripture",
+   "title": "Exodus 12:5",
+   "sub": "Your lamb shall be without blemish",
+   "glyph": "ת",
+   "overview": [
+    "The instruction for the first Passover in Egypt. Each household chooses a whole, first-year male.",
+    "It is the standard Elazar’s whole working life is built around, learned from his father. It comes back to him while he waits at the door, and he does not know why."
+   ],
+   "onscreen": "Outside the chamber door, waiting, Elazar is saying something under his breath.",
+   "sources": [
+    {
+     "ref": "Exodus 12:5 (KJV)",
+     "ctx": "God instructs Moses and Aaron on the night before Israel leaves Egypt.",
+     "text": "Your lamb shall be without blemish, a male of the first year: ye shall take it out from the sheep, or from the goats:"
+    }
+   ],
+   "details": [
+    [
+     "Book",
+     "Exodus"
+    ],
+    [
+     "Occasion",
+     "The first Passover"
+    ],
+    [
+     "Requirements",
+     "Whole, male, first year"
+    ]
+   ],
+   "ask": [
+    "What three requirements for the lamb does Exodus 12:5 give?"
+   ],
+   "article": "blemish",
+   "rel": [
+    "sehtamim",
+    "lev2221"
+   ],
+   "thumb": {
+    "img": "FCG01_S02_0537_manger",
+    "z": "cover",
+    "pos": "50% 50%"
+   },
+   "convo": [
+    [
+     "Toviah",
+     "What are you saying?"
+    ],
+    [
+     "Elazar",
+     "Words from the old law. My father made me learn them before I could even read. “The lamb must be perfect — no fault in it. Keep it safe until the chosen day. Then it is given.” I know them better than my own name."
+    ],
+    [
+     "Toviah",
+     "Why are you thinking about that now?"
+    ],
+    [
+     "Elazar",
+     "I don’t know. It just came to me. Sitting here, it just... came to me."
+    ]
+   ]
+  },
+  "sehtamim": {
+   "kind": "Word",
+   "title": "Seh tamim",
+   "sub": "A lamb without blemish",
+   "glyph": "שׂ",
+   "overview": [
+    "Seh means a lamb or a young goat. Tamim means whole, complete, without defect.",
+    "In the film it is more than a grade. Toviah thinks passing means the lamb gets to live. Elazar tells him it means the lamb has been chosen."
+   ],
+   "onscreen": "",
+   "sources": [
+    {
+     "ref": "Genesis 6:9 (KJV)",
+     "ctx": "Introducing Noah before the flood: the same Hebrew word, here translated “perfect”.",
+     "text": "These are the generations of Noah: Noah was a just man and perfect in his generations, and Noah walked with God."
+    },
+    {
+     "ref": "Genesis 17:1 (KJV)",
+     "ctx": "God appears to Abram at ninety-nine and calls him to live the same way.",
+     "text": "And when Abram was ninety years old and nine, the LORD appeared to Abram, and said unto him, I am the Almighty God; walk before me, and be thou perfect."
+    }
+   ],
+   "details": [
+    [
+     "Say it",
+     "seh ta-MEEM"
+    ],
+    [
+     "Seh",
+     "Lamb or kid"
+    ],
+    [
+     "Tamim",
+     "Whole, complete"
+    ]
+   ],
+   "ask": [
+    "How do Genesis 6:9 and 17:1 use the word “perfect” of people?"
+   ],
+   "article": "blemish",
+   "rel": [
+    "ex125",
+    "tamid"
+   ],
+   "thumb": {
+    "img": "FCG01_S02_0537_manger",
+    "z": "170%",
+    "pos": "48% 55%"
+   },
+   "convo": [
+    [
+     "Elazar",
+     "No spot. No scratch. No blemish anywhere. It’s perfect."
+    ],
+    [
+     "Toviah",
+     "So it gets to live."
+    ],
+    [
+     "Elazar",
+     "So it gets chosen. Set apart for the altar. That is a greater thing than living."
+    ]
+   ]
+  },
+  "sheep": {
+   "kind": "Nature",
+   "title": "The fat-tailed sheep",
+   "sub": "The flocks of the Judean hills",
+   "thumb": {
+    "img": "FCG01_S03_0826_year",
+    "z": "170%",
+    "pos": "30% 50%"
+   },
+   "overview": [
+    "The sheep of this region were fat-tailed: they store fat in a broad tail, which carries them through the dry season.",
+    "A flock gave wool, milk and meat. The Law asked for first-year males for many offerings."
+   ],
+   "onscreen": "The flock fills the pens by day, with Elazar’s hands always on an animal.",
+   "sources": [
+    {
+     "ref": "Leviticus 3:9 (KJV)",
+     "ctx": "Instructions for the peace offering. The “whole rump” is the Hebrew alyah, the fat tail of this breed.",
+     "text": "And he shall offer of the sacrifice of the peace offering an offering made by fire unto the LORD; the fat thereof, and the whole rump, it shall he take off hard by the backbone; and the fat that covereth the inwards, and all the fat that is upon the inwards,"
+    }
+   ],
+   "details": [
+    [
+     "Breed type",
+     "Fat-tailed, like today’s Awassi"
+    ],
+    [
+     "Gave",
+     "Wool, milk, meat"
+    ]
+   ],
+   "ask": [
+    "Which part of the animal does Leviticus 3:9 single out for the offering?"
+   ],
+   "article": "shepherds",
+   "rel": [
+    "fold",
+    "inspection"
+   ]
+  },
+  "shekalim": {
+   "kind": "Source",
+   "title": "Mishnah Shekalim 7:4",
+   "sub": "The animals near Migdal Eder",
+   "glyph": "מ",
+   "overview": [
+    "Migdal Eder marked a boundary. An animal found straying between Jerusalem and Migdal Eder, or the same distance from Jerusalem in any direction, was treated as set apart for the altar: males as burnt offerings, females as peace offerings.",
+    "The Mishnah was written down about AD 200, after the Temple fell."
+   ],
+   "onscreen": "Elazar tells Toviah that every lamb born under this tower is born to be given to God.",
+   "sources": [
+    {
+     "ref": "Mishnah Shekalim 7:4",
+     "ctx": "A ruling on what to do with stray animals found around Jerusalem.",
+     "text": "An animal found straying from Jerusalem as far as Migdal Eder, or the same distance in any direction: males are presumed to be burnt offerings, females peace offerings.",
+     "para": true
+    }
+   ],
+   "details": [
+    [
+     "Work",
+     "Mishnah, tractate Shekalim"
+    ],
+    [
+     "Compiled",
+     "About AD 200"
+    ],
+    [
+     "Why it matters here",
+     "It names Migdal Eder as a known boundary"
+    ]
+   ],
+   "ask": [
+    "According to this ruling, what happens to male and female animals found in this area?"
+   ],
+   "article": "migdal",
+   "rel": [
+    "migdaleder",
+    "tamid",
+    "wayjerusalem"
+   ],
+   "thumb": {
+    "img": "FCG01_S03_0826_year",
+    "z": "cover",
+    "pos": "50% 40%"
+   }
+  },
+  "migdaleder": {
+   "kind": "Place",
+   "title": "Migdal Eder",
+   "sub": "The tower of the flock",
+   "thumb": {
+    "img": "FCG01_tower",
+    "z": "cover",
+    "pos": "60% 40%"
+   },
+   "overview": [
+    "Migdal means tower and eder means flock. The name points to a watchtower for flocks. 2 Chronicles 26:10 shows towers built where herds were kept.",
+    "Scripture names it only twice. It lay near Bethlehem, and Alfred Edersheim (Sketches of Jewish Social Life) places it “close by Bethlehem, on the road to Jerusalem”."
+   ],
+   "onscreen": "Elazar puts Toviah’s hand on the wall of the tower.",
+   "sources": [
+    {
+     "ref": "Genesis 35:21 (KJV)",
+     "ctx": "The first mention. Having buried Rachel, Jacob moves on and camps beyond this landmark.",
+     "text": "And Israel journeyed, and spread his tent beyond the tower of Edar."
+    },
+    {
+     "ref": "2 Chronicles 26:10 (KJV)",
+     "ctx": "Shows what such towers were for: King Uzziah builds them in open country to protect his many herds.",
+     "text": "Also he built towers in the desert, and digged many wells: for he had much cattle, both in the low country, and in the plains: husbandmen also, and vine dressers in the mountains, and in Carmel: for he loved husbandry."
+    },
+    {
+     "ref": "Alfred Edersheim, Sketches of Jewish Social Life",
+     "ctx": "Where he places the tower.",
+     "text": "For, close by Bethlehem, on the road to Jerusalem, was a tower, known as Migdal Eder, the “watch-tower of the flock.”"
+    }
+   ],
+   "details": [
+    [
+     "Hebrew",
+     "Migdal Eder"
+    ],
+    [
+     "Name suggests",
+     "A watchtower for flocks"
+    ],
+    [
+     "Second mention",
+     "Micah 4:8, on its own card"
+    ]
+   ],
+   "ask": [
+    "What does Jacob do in Genesis 35:21, straight after burying Rachel?"
+   ],
+   "article": "migdal",
+   "rel": [
+    "micah48",
+    "shekalim",
+    "fold"
+   ],
+   "convo": [
+    [
+     "Elazar",
+     "This tower is older than Rome. Older than anyone can remember. Long ago, our father Jacob camped right here in its shadow. Shepherds have looked after God’s flock for hundreds of years — long before your grandfather’s grandfather was born. The Emperor will be gone and forgotten one day. The flock will still need looking after."
+    ]
+   ]
+  },
+  "fold": {
+   "kind": "Place",
+   "title": "The sheepfold",
+   "sub": "Where the flock spends the night",
+   "thumb": {
+    "img": "FCG01_S02_0204_fold",
+    "z": "cover",
+    "pos": "45% 55%"
+   },
+   "overview": [
+    "A fold was a walled pen. John 10:1 pictures one with a door and a wall that a thief could climb.",
+    "Toviah asks who these lambs are for, the question the whole film comes back to."
+   ],
+   "onscreen": "",
+   "sources": [
+    {
+     "ref": "John 10:1–3 (KJV)",
+     "ctx": "Yeshua uses this everyday scene as a picture: the thief climbs the wall, while the true shepherd comes through the door and is known by name.",
+     "text": "Verily, verily, I say unto you, He that entereth not by the door into the sheepfold, but climbeth up some other way, the same is a thief and a robber. But he that entereth in by the door is the shepherd of the sheep. To him the porter openeth; and the sheep hear his voice: and he calleth his own sheep by name, and leadeth them out."
+    },
+    {
+     "ref": "Numbers 32:16 (KJV)",
+     "ctx": "Two tribes with large herds ask Moses to let them build folds before settling, showing how basic a fold was to shepherd life.",
+     "text": "And they came near unto him, and said, We will build sheepfolds here for our cattle, and cities for our little ones:"
+    }
+   ],
+   "details": [
+    [
+     "Walls",
+     "Built by hand, and a thief could climb them"
+    ],
+    [
+     "Entrance",
+     "A door with a porter"
+    ],
+    [
+     "Shelter",
+     "1 Samuel 24:3 mentions a cave by the sheepcotes"
+    ]
+   ],
+   "ask": [
+    "In John 10:1–3, how is the true shepherd told apart from the thief?"
+   ],
+   "rel": [
+    "migdaleder",
+    "sheep"
+   ],
+   "convo": [
+    [
+     "Toviah",
+     "Comes for them for what? Who are they for?"
+    ],
+    [
+     "Elazar",
+     "For the Temple. For God. Every lamb born under this tower is born to be given to God. You’ve known that since the day your father brought you to me."
+    ]
+   ]
+  },
+  "lev2221": {
+   "kind": "Scripture",
+   "title": "Leviticus 22:21",
+   "sub": "Perfect to be accepted",
+   "glyph": "ו",
+   "overview": [
+    "God’s instructions to Moses for offerings: an animal must be whole to be accepted.",
+    "The rule returns much later, when a prophet confronts priests who had stopped keeping it."
+   ],
+   "onscreen": "Elazar will not sell the notched ram for the altar, and points the buyer to a sound animal instead.",
+   "sources": [
+    {
+     "ref": "Leviticus 22:21–22 (KJV)",
+     "ctx": "God speaks through Moses about freewill offerings, then lists what disqualifies an animal.",
+     "text": "And whosoever offereth a sacrifice of peace offerings unto the LORD to accomplish his vow, or a freewill offering in beeves or sheep, it shall be perfect to be accepted; there shall be no blemish therein. Blind, or broken, or maimed, or having a wen, or scurvy, or scabbed, ye shall not offer these unto the LORD, nor make an offering by fire of them upon the altar unto the LORD."
+    },
+    {
+     "ref": "Malachi 1:8 (KJV)",
+     "ctx": "After the exile, the prophet rebukes priests for offering damaged animals, and asks if a governor would accept them.",
+     "text": "And if ye offer the blind for sacrifice, is it not evil? and if ye offer the lame and sick, is it not evil? offer it now unto thy governor; will he be pleased with thee, or accept thy person? saith the LORD of hosts."
+    }
+   ],
+   "details": [
+    [
+     "Book",
+     "Leviticus, on holiness and offerings"
+    ],
+    [
+     "Malachi’s time",
+     "Fifth century BC"
+    ]
+   ],
+   "ask": [
+    "What does Malachi 1:8 suggest about offering God what you would not give a governor?"
+   ],
+   "article": "blemish",
+   "rel": [
+    "inspection",
+    "ex125"
+   ],
+   "thumb": {
+    "img": "FCG01_S03_0808_ear",
+    "z": "cover",
+    "pos": "50% 50%"
+   }
+  },
+  "inspection": {
+   "kind": "Custom",
+   "title": "Inspecting for blemishes",
+   "sub": "A notch in the ear",
+   "glyph": "✓",
+   "overview": [
+    "An animal for the altar had to pass close examination. A flaw most people would miss could disqualify it.",
+    "The Mishnah’s list of blemishes begins with the ear, the very flaw the film shows. Elazar makes the buyer feel it for himself."
+   ],
+   "onscreen": "Elazar finds the flaw with his fingers: a notch at the top of the ram’s left ear that the buyer could not see, on an animal he was ready to pay for.",
+   "sources": [
+    {
+     "ref": "Mishnah Bekhorot 6:1",
+     "ctx": "The opening of a long list of blemishes, written for judging firstborn animals.",
+     "text": "If the ear was damaged at the cartilage, though not merely the skin, or if it was split or pierced.",
+     "para": true
+    },
+    {
+     "ref": "Deuteronomy 15:21 (KJV)",
+     "ctx": "The law on firstborn cattle and sheep: a flawed animal is not to be offered.",
+     "text": "And if there be any blemish therein, as if it be lame, or blind, or have any ill blemish, thou shalt not sacrifice it unto the LORD thy God."
+    }
+   ],
+   "details": [
+    [
+     "Blemished firstling",
+     "Not offered, and eaten at home"
+    ]
+   ],
+   "ask": [
+    "Which faults does Deuteronomy 15:21 name, and what must not be done with such an animal?"
+   ],
+   "article": "blemish",
+   "rel": [
+    "lev2221",
+    "buyer",
+    "yearling"
+   ],
+   "thumb": {
+    "img": "FCG01_S03_0808_ear",
+    "z": "280%",
+    "pos": "46% 80%"
+   }
+  },
+  "herod": {
+   "kind": "Timeline",
+   "title": "Herod the Great",
+   "sub": "King of Judea under Rome",
+   "glyph": "ה",
+   "overview": [
+    "Herod ruled from 37 BC to about 4 BC. He rebuilt the Temple on a vast scale and built Caesarea, Masada and Herodium.",
+    "He was also feared, even within his own family. The film never names or shows him, but the story takes place in his last years."
+   ],
+   "onscreen": "Not on screen. The story takes place in the last years of his reign.",
+   "sources": [
+    {
+     "ref": "Luke 1:5 (KJV)",
+     "ctx": "Luke’s first historical marker for the whole story.",
+     "text": "There was in the days of Herod, the king of Judaea, a certain priest named Zacharias, of the course of Abia: and his wife was of the daughters of Aaron, and her name was Elisabeth."
+    },
+    {
+     "ref": "Matthew 2:16 (KJV)",
+     "ctx": "After the wise men fail to return, Herod orders the killing of Bethlehem’s young boys.",
+     "text": "Then Herod, when he saw that he was mocked of the wise men, was exceeding wroth, and sent forth, and slew all the children that were in Bethlehem, and in all the coasts thereof, from two years old and under, according to the time which he had diligently enquired of the wise men."
+    },
+    {
+     "ref": "Josephus, Antiquities 15.11",
+     "ctx": "A Jewish historian writing about a century later.",
+     "text": "Josephus describes Herod’s rebuilding of the Temple.",
+     "para": true
+    }
+   ],
+   "details": [
+    [
+     "Reign",
+     "37 – about 4 BC"
+    ],
+    [
+     "Temple rebuilding began",
+     "About 20 BC"
+    ],
+    [
+     "Died",
+     "In Jericho"
+    ]
+   ],
+   "ask": [
+    "How does Luke 1:5 date the beginning of his story?"
+   ],
+   "rel": [
+    "census"
+   ],
+   "thumb": {
+    "img": "FCG01_S03_1003_census",
+    "z": "280%",
+    "pos": "34% 62%"
+   }
+  },
+  "census": {
+   "kind": "Scripture",
+   "title": "Luke 2:1",
+   "sub": "A decree from Caesar Augustus",
+   "glyph": "ל",
+   "overview": [
+    "Luke opens the Nativity with a Roman registration, which is what brings Yosef and Miryam to Bethlehem."
+   ],
+   "onscreen": "Roman officials write down names by the road.",
+   "sources": [
+    {
+     "ref": "Luke 2:1–3 (KJV)",
+     "ctx": "Luke sets the birth in world history, naming the emperor and the governor.",
+     "text": "And it came to pass in those days, that there went out a decree from Caesar Augustus, that all the world should be taxed. (And this taxing was first made when Cyrenius was governor of Syria.) And all went to be taxed, every one into his own city."
+    }
+   ],
+   "details": [
+    [
+     "Emperor",
+     "Augustus, 27 BC – AD 14"
+    ],
+    [
+     "Purpose",
+     "Registration for taxation"
+    ],
+    [
+     "Governor named",
+     "Cyrenius (Quirinius)"
+    ]
+   ],
+   "ask": [
+    "According to Luke 2:3, where did each person have to go?"
+   ],
+   "rel": [
+    "herod",
+    "yosef"
+   ],
+   "thumb": {
+    "img": "FCG01_S03_1003_census",
+    "z": "cover",
+    "pos": "40% 60%"
+   },
+   "convo": [
+    [
+     "Toviah",
+     "What are they writing down?"
+    ],
+    [
+     "Yoel",
+     "Names. The Emperor wants every man counted in the town his family came from. So he can tax them. That’s why every road is full."
+    ],
+    [
+     "Sarah",
+     "Rome counts sheep, too. That’s all we are to them — a number you can shave for wool twice a year."
+    ],
+    [
+     "Elazar",
+     "Let the Emperor have his list."
+    ]
+   ]
+  },
+  "bethlehem": {
+   "kind": "Place",
+   "title": "Beit Lechem",
+   "sub": "The house of bread",
+   "thumb": {
+    "img": "FCG01_S03_0716_road",
+    "z": "cover",
+    "pos": "30% 50%"
+   },
+   "overview": [
+    "A small town on the ridge, known as the home of Boaz and Ruth and of King David.",
+    "Micah’s prophecy made this small place matter far more than its size. In the film, the census has filled it, and it has no room left."
+   ],
+   "onscreen": "",
+   "sources": [
+    {
+     "ref": "Micah 5:2 (KJV)",
+     "ctx": "The prophet, writing as Jerusalem is under threat, looks instead to this small town for a coming ruler.",
+     "text": "But thou, Bethlehem Ephratah, though thou be little among the thousands of Judah, yet out of thee shall he come forth unto me that is to be ruler in Israel; whose goings forth have been from of old, from everlasting."
+    },
+    {
+     "ref": "1 Samuel 16:1 (KJV)",
+     "ctx": "God sends Samuel to Bethlehem to anoint a new king, after rejecting Saul.",
+     "text": "And the LORD said unto Samuel, How long wilt thou mourn for Saul, seeing I have rejected him from reigning over Israel? fill thine horn with oil, and go, I will send thee to Jesse the Bethlehemite: for I have provided me a king among his sons."
+    },
+    {
+     "ref": "Ruth 2:4 (KJV)",
+     "ctx": "The home town of Boaz, David’s great-grandfather, at harvest.",
+     "text": "And, behold, Boaz came from Bethlehem, and said unto the reapers, The LORD be with you. And they answered him, The LORD bless thee."
+    }
+   ],
+   "details": [
+    [
+     "Hebrew",
+     "Beit Lechem: beit, house; lechem, bread"
+    ],
+    [
+     "Also called",
+     "Ephrath, Ephratah"
+    ]
+   ],
+   "ask": [
+    "In Micah 5:2, how is Bethlehem described, and what will come from it?"
+   ],
+   "rel": [
+    "road",
+    "yosef"
+   ],
+   "convo": [
+    [
+     "Yoel",
+     "There’s no room left in the town. None. Every house is packed, every spare room taken three families deep. They’re turning people back out into the street."
+    ],
+    [
+     "Elazar",
+     "That’s the town’s problem. Not ours."
+    ]
+   ]
+  },
+  "birth": {
+   "kind": "Custom",
+   "title": "Birth at home",
+   "sub": "Women’s work, and the waiting men",
+   "glyph": "נ",
+   "overview": [
+    "Children were normally born at home, helped by the women of the household or a midwife. In the film, that is Sarah.",
+    "She hands the child to the man who has inspected lambs all his life. By habit he checks him the same way, and the same words come out."
+   ],
+   "onscreen": "",
+   "sources": [
+    {
+     "ref": "Genesis 35:17 (KJV)",
+     "ctx": "The midwife at Rachel’s side, during the hard labour on the road.",
+     "text": "And it came to pass, when she was in hard labour, that the midwife said unto her, Fear not; thou shalt have this son also."
+    },
+    {
+     "ref": "Exodus 1:16 (KJV)",
+     "ctx": "Pharaoh orders the Hebrew midwives to kill newborn boys. The “stools” are the birthing stools a mother used.",
+     "text": "And he said, When ye do the office of a midwife to the Hebrew women, and see them upon the stools; if it be a son, then ye shall kill him: but if it be a daughter, then she shall live."
+    }
+   ],
+   "details": [
+    [
+     "Helpers",
+     "Midwife and women of the household"
+    ],
+    [
+     "In the film",
+     "Sarah acts as midwife"
+    ]
+   ],
+   "ask": [
+    "What does the midwife say to Rachel in Genesis 35:17?"
+   ],
+   "rel": [
+    "sarah",
+    "swaddling"
+   ],
+   "thumb": {
+    "img": "FCG01_S06_1719_verdict",
+    "z": "cover",
+    "pos": "38% 40%"
+   },
+   "convo": [
+    [
+     "Sarah",
+     "Your hands, Elazar. Take him. Yours are the steadiest hands on this hill."
+    ],
+    [
+     "Elazar",
+     "Ten little fingers... ten little toes..."
+    ],
+    [
+     "Elazar",
+     "No spot. No scratch. No blemish anywhere on him. He’s... he’s perfect."
+    ],
+    [
+     "Toviah",
+     "Why has everyone gone strange? He’s a good one. You said it yourself. He’s perfect."
+    ],
+    [
+     "Elazar",
+     "Yes. He’s perfect. That’s... that’s exactly what frightens me, boy."
+    ]
+   ]
+  },
+  "swaddling": {
+   "kind": "Custom",
+   "title": "Swaddling",
+   "sub": "Washed, salted and wrapped",
+   "thumb": {
+    "img": "FCG01_S08_2611_baby",
+    "z": "190%",
+    "pos": "78% 62%"
+   },
+   "overview": [
+    "A newborn was washed, rubbed with salt and wrapped in bands of cloth. It was the ordinary care of a parent.",
+    "In the film, the household wraps its perfect lambs in these cloths. Elazar tells Toviah it is “so it can’t bump or hurt itself”, and the same cloths are used for this child."
+   ],
+   "onscreen": "Elazar and Toviah wrap the child together in the cloth the household uses for its lambs.",
+   "sources": [
+    {
+     "ref": "Ezekiel 16:4 (KJV)",
+     "ctx": "God speaks to Jerusalem through the prophet, picturing her as an abandoned newborn whom he rescued. What was left undone shows what care was normal.",
+     "text": "And as for thy nativity, in the day thou wast born thy navel was not cut, neither wast thou washed in water to supple thee; thou wast not salted at all, nor swaddled at all."
+    },
+    {
+     "ref": "Job 38:9 (KJV)",
+     "ctx": "God speaks of creation, picturing the newborn sea wrapped in cloud as if in swaddling bands.",
+     "text": "When I made the cloud the garment thereof, and thick darkness a swaddlingband for it,"
+    }
+   ],
+   "details": [
+    [
+     "Steps",
+     "Wash, rub with salt, wrap in bands"
+    ]
+   ],
+   "ask": [
+    "Ezekiel 16:4 lists what was not done for the child. What are those things?"
+   ],
+   "article": "manger",
+   "rel": [
+    "luke27",
+    "manger"
+   ],
+   "convo": [
+    [
+     "#",
+     "At dawn, over a newborn lamb"
+    ],
+    [
+     "Toviah",
+     "Why do we always wrap them? This one can already stand."
+    ],
+    [
+     "Elazar",
+     "So it can’t bump or hurt itself. When the priest comes down from the city to check it, it has to still be perfect. That’s our whole job, Toviah — keep the perfect ones perfect, until the day someone comes for them."
+    ]
+   ]
+  },
+  "manger": {
+   "kind": "Object",
+   "title": "The stone manger",
+   "sub": "A feeding trough cut from limestone",
+   "thumb": {
+    "img": "FCG01_S05_1538_empty",
+    "z": "cover",
+    "pos": "45% 50%"
+   },
+   "overview": [
+    "A manger is an animal’s feeding trough. Limestone is the common rock of the Judean hills, and stone troughs have been found by archaeologists in the land. Luke’s Greek word is phatnē.",
+    "Nobody keeps a newborn child in one. But the film shows a newborn lamb wrapped and laid in one at dawn, in the room Yoel calls the birthing room for the flock. Yoel objects to putting a woman and a baby where the offerings are laid. Elazar’s answer settles it."
+   ],
+   "onscreen": "The same hollowed trough, lined with clean straw, holds a wrapped lamb at dawn and later the child.",
+   "sources": [
+    {
+     "ref": "Isaiah 1:3 (KJV)",
+     "ctx": "God’s complaint against Israel. “Crib” here means a feeding trough, and the ancient Greek translation of Isaiah uses Luke’s word, phatnē: even an animal knows where its food comes from.",
+     "text": "The ox knoweth his owner, and the ass his master’s crib: but Israel doth not know, my people doth not consider."
+    },
+    {
+     "ref": "Justin Martyr, Dialogue with Trypho 78",
+     "ctx": "A second-century Christian writer, born in the land.",
+     "text": "Justin writes that the child was born in a cave near Bethlehem.",
+     "para": true
+    }
+   ],
+   "details": [
+    [
+     "Material in the film",
+     "Limestone"
+    ],
+    [
+     "Greek word",
+     "Phatnē"
+    ],
+    [
+     "Setting in the film",
+     "The lower chamber"
+    ]
+   ],
+   "ask": [
+    "In Isaiah 1:3, what do the ox and the ass know that Israel does not?"
+   ],
+   "article": "manger",
+   "rel": [
+    "luke27",
+    "swaddling"
+   ],
+   "convo": [
+    [
+     "Sarah",
+     "It’s clean. I scrubbed it myself this morning. Fresh straw and all. A woman shouldn’t give birth in a doorway, Elazar."
+    ],
+    [
+     "Yoel",
+     "It’s the birthing room for the flock, though. Where the lambs are born. You’d put a woman and a baby where we lay the offerings?"
+    ],
+    [
+     "Elazar",
+     "Where better than the cleanest place I’ve got, Yoel? Go on — bring them in."
+    ]
+   ]
+  },
+  "luke212": {
+   "kind": "Scripture",
+   "title": "Luke 2:12",
+   "sub": "The sign given to the shepherds",
+   "thumb": {
+    "img": "FCG01_S08_2611_baby",
+    "z": "cover",
+    "pos": "70% 50%"
+   },
+   "overview": [
+    "The angel gives the shepherds one way to find the child: a newborn wrapped in swaddling clothes, lying in a manger.",
+    "A newborn would normally be at home with its mother, and a manger is where animals feed. In the film, Reuel says at the door: “There’s only one place in all of Bethlehem where a newborn would be wrapped and laid in a manger.” The film shows a lamb wrapped and laid in the stone manger at dawn, and by night the same stone holds the child."
+   ],
+   "onscreen": "",
+   "sources": [
+    {
+     "ref": "Luke 2:12 (KJV)",
+     "ctx": "The angel finishes the announcement by giving a way to find the child.",
+     "text": "And this shall be a sign unto you; Ye shall find the babe wrapped in swaddling clothes, lying in a manger."
+    }
+   ],
+   "details": [
+    [
+     "The sign",
+     "Wrapped, and lying in a manger"
+    ],
+    [
+     "A newborn",
+     "Normally at home with its mother"
+    ],
+    [
+     "In the film",
+     "Reuel and Nadab both come to the tower"
+    ]
+   ],
+   "ask": [
+    "Which two details make up the sign in Luke 2:12, and where in the film do they lead the shepherds?"
+   ],
+   "article": "manger",
+   "rel": [
+    "luke215",
+    "swaddling"
+   ],
+   "convo": [
+    [
+     "Reuel",
+     "The voice said — wrapped in cloths, lying in a manger. And the moment it said it, Elazar, we didn’t even look at each other. We knew. There’s only one place in all of Bethlehem where a newborn would be wrapped and laid in a manger. One. Here. So we ran."
+    ]
+   ]
+  },
+  "tamid": {
+   "kind": "Word",
+   "title": "Tamid",
+   "sub": "The continual offering",
+   "glyph": "ת",
+   "overview": [
+    "Tamid means “continual”. Two first-year lambs were offered every day, one in the morning and one at evening.",
+    "This steady daily need is what would make a flock raised for the Temple so important."
+   ],
+   "onscreen": "At dawn, the fold and its flock lie below the tower, ready for another day’s work.",
+   "sources": [
+    {
+     "ref": "Numbers 28:3–4 (KJV)",
+     "ctx": "God gives Moses the calendar of offerings, beginning with the daily one.",
+     "text": "And thou shalt say unto them, This is the offering made by fire which ye shall offer unto the LORD; two lambs of the first year without spot day by day, for a continual burnt offering. The one lamb shalt thou offer in the morning, and the other lamb shalt thou offer at even;"
+    },
+    {
+     "ref": "Exodus 29:38–39 (KJV)",
+     "ctx": "The same offering, commanded first when the priests were consecrated.",
+     "text": "Now this is that which thou shalt offer upon the altar; two lambs of the first year day by day continually. The one lamb thou shalt offer in the morning; and the other lamb thou shalt offer at even:"
+    }
+   ],
+   "details": [
+    [
+     "Each day",
+     "Two lambs"
+    ],
+    [
+     "When",
+     "Morning and evening"
+    ],
+    [
+     "Mishnah",
+     "A whole tractate, Tamid, covers its procedure"
+    ]
+   ],
+   "ask": [
+    "How many lambs do Numbers 28:3–4 require each day, and when are they offered?"
+   ],
+   "article": "blemish",
+   "rel": [
+    "sehtamim",
+    "ex125"
+   ],
+   "thumb": {
+    "img": "FCG01_S02_0204_fold",
+    "z": "170%",
+    "pos": "30% 85%"
+   }
+  },
+  "micah48": {
+   "kind": "Scripture",
+   "title": "Micah 4:8",
+   "sub": "“O tower of the flock”",
+   "thumb": {
+    "img": "FCG01_S10_2804_dawn",
+    "z": "cover",
+    "pos": "50% 50%"
+   },
+   "overview": [
+    "Micah, an eighth-century prophet from the Judean foothills, speaks directly to the tower and promises that the former kingship will return.",
+    "Readers differ on whether he means this tower or uses the phrase as a picture of Jerusalem."
+   ],
+   "onscreen": "The verse appears over the tower at dawn, before the film fades to black.",
+   "sources": [
+    {
+     "ref": "Micah 4:8 (KJV)",
+     "ctx": "Spoken amid warnings of exile, as part of a promise that God will gather his scattered people.",
+     "text": "And thou, O tower of the flock, the strong hold of the daughter of Zion, unto thee shall it come, even the first dominion; the kingdom shall come to the daughter of Jerusalem."
+    }
+   ],
+   "details": [
+    [
+     "Prophet",
+     "Micah of Moresheth"
+    ],
+    [
+     "Period",
+     "Eighth century BC"
+    ],
+    [
+     "Hebrew",
+     "Migdal Eder, the name from Genesis 35:21"
+    ]
+   ],
+   "ask": [
+    "In Micah 4:8, what does the prophet say will come to the tower?"
+   ],
+   "article": "migdal",
+   "rel": [
+    "migdaleder",
+    "bethlehem",
+    "targum"
+   ]
+  },
+  "targum": {
+   "kind": "Source",
+   "title": "Targum on Genesis 35:21",
+   "sub": "A Jewish reading of the tower",
+   "glyph": "א",
+   "overview": [
+    "A targum is an Aramaic paraphrase of Scripture. At Genesis 35:21, this one adds a remark about the tower that the Hebrew does not have."
+   ],
+   "onscreen": "Not quoted on screen. It shows that Jewish readers looked to this tower for the Messiah.",
+   "sources": [
+    {
+     "ref": "Targum Pseudo-Jonathan, Genesis 35:21",
+     "ctx": "An Aramaic paraphrase, expanding the verse where Jacob camps beyond the tower.",
+     "text": "The tower of Eder, the place from which King Messiah is to be revealed at the end of days.",
+     "para": true
+    }
+   ],
+   "details": [
+    [
+     "Language",
+     "Aramaic"
+    ]
+   ],
+   "ask": [
+    "What does the Targum say about the tower that Genesis 35:21 itself does not?"
+   ],
+   "article": "migdal",
+   "rel": [
+    "micah48",
+    "migdaleder"
+   ],
+   "thumb": {
+    "img": "FCG01_tower",
+    "z": "210%",
+    "pos": "65% 30%"
+   }
+  },
+  "sarah": {
+   "kind": "Person",
+   "title": "Sarah",
+   "sub": "The household’s matriarch",
+   "thumb": {
+    "img": "FCG01_S03_0925_sarah",
+    "z": "200%",
+    "pos": "62% 28%"
+   },
+   "overview": [
+    "Sarah runs the clean side of the fold: the floor, the water and the cloths. She has worked beside Elazar for thirty years.",
+    "Because she keeps the lower chamber scrubbed, it is the cleanest room on the hill."
+   ],
+   "onscreen": "",
+   "sources": [],
+   "details": [
+    [
+     "Role",
+     "Keeps the fold and the chamber"
+    ],
+    [
+     "With Elazar",
+     "Thirty years"
+    ]
+   ],
+   "ask": [],
+   "rel": [
+    "elazar",
+    "birth"
+   ],
+   "composite": true,
+   "convo": [
+    [
+     "Sarah",
+     "Every morning. Every single morning I clean that floor, and every morning one of God’s perfect creatures tips a bucket all over it."
+    ],
+    [
+     "Elazar",
+     "And every morning you clean it again, Sarah. That’s why this is the cleanest fold in Judea. God send me ten more like you and I’d retire."
+    ],
+    [
+     "Sarah",
+     "You’d be dead in a week without me and you know it. Now move your great feet."
+    ]
+   ]
+  },
+  "yosef": {
+   "kind": "Person",
+   "title": "Yosef",
+   "sub": "Joseph, from Nazareth, of the house of David",
+   "thumb": {
+    "img": "FCG01_S04_1332_couple2",
+    "z": "300%",
+    "pos": "36% 24%"
+   },
+   "overview": [
+    "Yosef is the Hebrew form of Joseph. His journey to Bethlehem comes from Luke."
+   ],
+   "onscreen": "",
+   "sources": [
+    {
+     "ref": "Luke 2:4 (KJV)",
+     "ctx": "Luke explains why a man from Galilee had to register in Judea.",
+     "text": "And Joseph also went up from Galilee, out of the city of Nazareth, into Judaea, unto the city of David, which is called Bethlehem; (because he was of the house and lineage of David:)"
+    },
+    {
+     "ref": "Matthew 13:55 (KJV)",
+     "ctx": "Years later, people in Nazareth ask about Yeshua, and this is how his family is known.",
+     "text": "Is not this the carpenter’s son? is not his mother called Mary? and his brethren, James, and Joses, and Simon, and Judas?"
+    }
+   ],
+   "details": [
+    [
+     "Named in",
+     "Matthew, Luke and John"
+    ],
+    [
+     "From",
+     "Nazareth, in Galilee"
+    ],
+    [
+     "Trade",
+     "Carpenter"
+    ]
+   ],
+   "ask": [
+    "According to Luke 2:4, why does Yosef go to Bethlehem?"
+   ],
+   "rel": [
+    "miryam",
+    "census"
+   ],
+   "convo": [
+    [
+     "Yosef",
+     "They told me at the well there was a keeper of the flock up here. An older man. From the family of David."
+    ],
+    [
+     "Elazar",
+     "Half of Bethlehem can call David their grandfather if they count back far enough. What does a man from David’s line want with an old shepherd at sundown?"
+    ],
+    [
+     "Yosef",
+     "Shelter. I came for the counting, from Nazareth — they wrote my name down an hour ago, and now the whole town’s full of my own cousins and not one of them has room. But my wife—"
+    ]
+   ]
+  },
+  "miryam": {
+   "kind": "Person",
+   "title": "Miryam",
+   "sub": "Mary, near her time",
+   "thumb": {
+    "img": "FCG01_S04_1332_couple2",
+    "z": "240%",
+    "pos": "89% 0%"
+   },
+   "overview": [
+    "Miryam is the Hebrew form of Mary. Luke says she made the journey late in her pregnancy.",
+    "The film gives her no spoken lines, just as Luke gives her none here."
+   ],
+   "onscreen": "",
+   "sources": [
+    {
+     "ref": "Luke 2:5–6 (KJV)",
+     "ctx": "Continues from Yosef’s journey: she travels with him, and her time comes while they are in Bethlehem.",
+     "text": "To be taxed with Mary his espoused wife, being great with child. And so it was, that, while they were there, the days were accomplished that she should be delivered."
+    }
+   ],
+   "details": [
+    [
+     "Named in",
+     "Matthew, Mark, Luke and Acts"
+    ],
+    [
+     "Name",
+     "The same as Moses’ sister"
+    ]
+   ],
+   "ask": [
+    "According to Luke 2:6, when does Miryam give birth?"
+   ],
+   "rel": [
+    "yosef",
+    "birth"
+   ],
+   "convo": [
+    [
+     "Elazar",
+     "Her baby’s coming. Tonight, by the look of her. — How long has she been riding like this, son?"
+    ],
+    [
+     "Yosef",
+     "Since first light. I’ve knocked on every door I have any right to knock on. There’s nowhere left. I’m sorry to come to a stranger. You were the last name anyone gave me."
+    ]
+   ]
+  },
+  "nightshepherds": {
+   "kind": "Person",
+   "title": "The shepherds of the field",
+   "sub": "Two groups, both asking for the baby in the manger",
+   "thumb": {
+    "img": "FCG01_S08_2442_shep2",
+    "z": "cover",
+    "pos": "50% 30%"
+   },
+   "overview": [
+    "Luke says shepherds keeping watch by night were the first to be told. Reuel, Nadab and their companions are characters in the film.",
+    "The film never shows the light or the angel. You see it only in their faces and hear it in their words."
+   ],
+   "onscreen": "",
+   "sources": [
+    {
+     "ref": "Luke 2:8–9 (KJV)",
+     "ctx": "The scene shifts from the birth to the fields around Bethlehem.",
+     "text": "And there were in the same country shepherds abiding in the field, keeping watch over their flock by night. And, lo, the angel of the Lord came upon them, and the glory of the Lord shone round about them: and they were sore afraid."
+    }
+   ],
+   "details": [
+    [
+     "First knock",
+     "Reuel and his men"
+    ],
+    [
+     "Second knock",
+     "Nadab and his men"
+    ],
+    [
+     "Both ask for",
+     "A newborn wrapped and laid in a manger"
+    ],
+    [
+     "Why here",
+     "Reuel says it is the only such place in Bethlehem"
+    ]
+   ],
+   "ask": [
+    "According to Luke 2:8–9, what were the shepherds doing, and how did they react?"
+   ],
+   "rel": [
+    "luke210",
+    "fold"
+   ],
+   "composite": true,
+   "convo": [
+    [
+     "#",
+     "The first group, at the first knock"
+    ],
+    [
+     "Reuel",
+     "Is he here? The baby. Was a baby born here tonight — and laid in a manger?"
+    ],
+    [
+     "Elazar",
+     "Reuel? You keep the eastern flock. It’s the middle of the night, man. Who’s watching your sheep? Who told you this?"
+    ],
+    [
+     "Reuel",
+     "Nobody. Nobody told us. We were out in the field, same as any night — and the sky, Elazar. The sky filled with light, bright as noon. I put my face in the dirt. A grown man, in the dirt, like a child."
+    ],
+    [
+     "#",
+     "The second group, at the second knock"
+    ],
+    [
+     "Nadab",
+     "The baby — born tonight — wrapped up, and laid in a manger — is he here? Is he here?"
+    ],
+    [
+     "Elazar",
+     "You saw it too. The light. The voice in the sky."
+    ],
+    [
+     "Nadab",
+     "The whole sky was full of it, Elazar. How could we stay away?"
+    ]
+   ]
+  },
+  "luke27": {
+   "kind": "Scripture",
+   "title": "Luke 2:7",
+   "sub": "The birth, in one verse",
+   "thumb": {
+    "img": "FCG01_S07_2106_nativity",
+    "z": "cover",
+    "pos": "70% 70%"
+   },
+   "article": "manger",
+   "overview": [
+    "Luke gives the birth itself a single verse. He names no room and describes no scene, but he does say the child was laid in a manger, the detail the angel gives the shepherds as their sign.",
+    "The word translated “inn” is kataluma, which Luke also uses for the “guestchamber” of the Last Supper. It may mean a guest room, not a hotel."
+   ],
+   "onscreen": "Mother and child in the lower chamber, with the child wrapped and laid in the stone manger.",
+   "sources": [
+    {
+     "ref": "Luke 2:7 (KJV)",
+     "ctx": "Directly after Luke says the time had come for Mary to give birth.",
+     "text": "And she brought forth her firstborn son, and wrapped him in swaddling clothes, and laid him in a manger; because there was no room for them in the inn."
+    },
+    {
+     "ref": "Luke 22:11 (KJV)",
+     "ctx": "Yeshua sends disciples to prepare the Passover. “Guestchamber” is the same Greek word as “inn”.",
+     "text": "And ye shall say unto the goodman of the house, The Master saith unto thee, Where is the guestchamber, where I shall eat the passover with my disciples?"
+    }
+   ],
+   "details": [
+    [
+     "Inn",
+     "Greek kataluma"
+    ],
+    [
+     "Greek meaning",
+     "A place to stay; a lodging or guest room"
+    ]
+   ],
+   "ask": [
+    "What does Luke 2:7 say Mary did, and why was the child laid in a manger?"
+   ],
+   "rel": [
+    "swaddling",
+    "manger",
+    "luke210"
+   ]
+  },
+  "luke210": {
+   "kind": "Scripture",
+   "title": "Luke 2:10–11",
+   "sub": "The angel’s announcement",
+   "thumb": {
+    "img": "FCG01_S07_2153_shep1",
+    "z": "190%",
+    "pos": "52% 25%"
+   },
+   "overview": [
+    "The angel’s first words are “Fear not”, and then an announcement for all people, delivered to these men: a Saviour is born in the city of David, and here is how you will know him.",
+    "Reuel tells it at the door in the same order: first the fear, then the voice telling them not to be afraid, then the news."
+   ],
+   "onscreen": "",
+   "sources": [
+    {
+     "ref": "Luke 2:10–11 (KJV)",
+     "ctx": "The angel speaks to the terrified shepherds.",
+     "text": "And the angel said unto them, Fear not: for, behold, I bring you good tidings of great joy, which shall be to all people. For unto you is born this day in the city of David a Saviour, which is Christ the Lord."
+    }
+   ],
+   "details": [
+    [
+     "Town of David",
+     "Bethlehem"
+    ],
+    [
+     "Christ",
+     "Greek for Messiah, “anointed one”"
+    ]
+   ],
+   "ask": [
+    "In Luke 2:10–11, who is the good news for, and what does the angel call the child?"
+   ],
+   "rel": [
+    "nightshepherds",
+    "luke212"
+   ],
+   "convo": [
+    [
+     "Young shepherd",
+     "I thought it was the end of the world. I thought we’d done something wrong."
+    ],
+    [
+     "Reuel",
+     "And then a voice. It said — don’t be afraid. It said tonight, in the town of David, a Saviour is born. And it told us how we’d know him."
+    ]
+   ]
+  },
+  "luke215": {
+   "kind": "Scripture",
+   "title": "Luke 2:15–16",
+   "sub": "They came, and they found",
+   "thumb": {
+    "img": "FCG01_S07_2324_bread",
+    "z": "cover",
+    "pos": "50% 40%"
+   },
+   "overview": [
+    "Once the angels have gone, the shepherds decide among themselves to go and see. Luke says they went quickly, and they found what they had been told.",
+    "One group comes, then another, each asking for the baby in the manger. The same sign has brought them to the same door. Elazar finally understands what his family has been doing on this hill, and Toviah asks again the question he asked at dawn."
+   ],
+   "onscreen": "The second group has reached the door with the same words, and the room falls silent. Nobody ran ahead and nobody sent word.",
+   "sources": [
+    {
+     "ref": "Luke 2:15–16 (KJV)",
+     "ctx": "After the angels return to heaven, the shepherds act on what they have heard.",
+     "text": "And it came to pass, as the angels were gone away from them into heaven, the shepherds said one to another, Let us now go even unto Bethlehem, and see this thing which is come to pass, which the Lord hath made known unto us. And they came with haste, and found Mary, and Joseph, and the babe lying in a manger."
+    }
+   ],
+   "details": [
+    [
+     "Hasted",
+     "They went at speed"
+    ],
+    [
+     "Who came",
+     "Two groups, one after the other"
+    ],
+    [
+     "What brought them",
+     "The same sign"
+    ]
+   ],
+   "ask": [
+    "According to Luke 2:15–16, what do the shepherds decide, and whom do they find?"
+   ],
+   "rel": [
+    "luke212",
+    "luke219"
+   ],
+   "convo": [
+    [
+     "Elazar",
+     "My whole life, I never understood why. Why we kept them so perfect. Why it had to be us, on this exact hill, all these hundreds of years."
+    ],
+    [
+     "Elazar",
+     "Now I do. Every lamb. Every year. My hands, my father’s hands, his father’s before him — all of it, all this time... we were getting ready. Everything that ever happened on this ground was leading to tonight."
+    ],
+    [
+     "Toviah",
+     "...Who is he for?"
+    ],
+    [
+     "Elazar",
+     "Every other one we ever wrapped, we gave to God. This time, I think... God is the one giving."
+    ]
+   ]
+  },
+  "luke219": {
+   "kind": "Scripture",
+   "title": "Luke 2:19–20",
+   "sub": "Mary pondered; the shepherds returned",
+   "thumb": {
+    "img": "FCG01_S09_2714_reverence",
+    "z": "cover",
+    "pos": "35% 40%"
+   },
+   "overview": [
+    "Luke ends the scene with two responses side by side: Mary’s quiet reflection and the shepherds’ open praise.",
+    "The film’s last moments in the chamber sit in the same quiet space."
+   ],
+   "onscreen": "A quiet moment at the manger, between an old shepherd and a young mother.",
+   "sources": [
+    {
+     "ref": "Luke 2:19–20 (KJV)",
+     "ctx": "The close of Luke’s account of that night.",
+     "text": "But Mary kept all these things, and pondered them in her heart. And the shepherds returned, glorifying and praising God for all the things that they had heard and seen, as it was told unto them."
+    }
+   ],
+   "details": [
+    [
+     "Pondered",
+     "Turned over, considered carefully"
+    ],
+    [
+     "Returned",
+     "The shepherds go back, “glorifying and praising God”"
+    ]
+   ],
+   "ask": [
+    "How do Mary’s and the shepherds’ responses differ in Luke 2:19–20?"
+   ],
+   "rel": [
+    "miryam",
+    "luke215"
+   ]
+  },
+  "buyer": {
+   "kind": "Person",
+   "title": "The buyer",
+   "sub": "A pilgrim choosing an animal for the Temple",
+   "composite": true,
+   "thumb": {
+    "img": "FCG01_S03_0808_ear",
+    "z": "230%",
+    "pos": "80% 25%"
+   },
+   "overview": [
+    "Deuteronomy 14:24–26 allows a family far from the place of worship to turn its tithe into money and buy what it needs there. John 2:14 shows animals being sold in the Temple courts.",
+    "The film’s buyer is a man off the crowded road who picks an animal by its looks. He is a character in the film."
+   ],
+   "onscreen": "",
+   "sources": [],
+   "details": [
+    [
+     "The Law",
+     "A blemished animal could not be offered"
+    ]
+   ],
+   "ask": [],
+   "rel": [
+    "inspection",
+    "yearling",
+    "census"
+   ],
+   "convo": [
+    [
+     "The buyer",
+     "This one. How much for this one? It looks fine to me. A good animal."
+    ],
+    [
+     "Elazar",
+     "Feel the top of his left ear. Go on. — Feel that little notch? You wouldn’t notice it. But the priest at the Temple gate will see it straight away, and he’ll send you home. Then you’ve paid good money for an animal God won’t take."
+    ],
+    [
+     "#",
+     "As the buyer walks away"
+    ],
+    [
+     "Yoel",
+     "You’d have charged him double. Half these town fellows can’t tell a yearling from a two-tooth, or a sound leg from a lame one."
+    ],
+    [
+     "Elazar",
+     "That’s exactly why I won’t. A man who can’t tell is a man who’s trusting me. You don’t cheat a man for trusting you. Not here. Not with these."
+    ]
+   ]
+  },
+  "yearling": {
+   "kind": "Custom",
+   "title": "The one-year-old lamb",
+   "sub": "“Of the first year”",
+   "thumb": {
+    "img": "FCG01_S03_0826_year",
+    "z": "150%",
+    "pos": "35% 55%"
+   },
+   "overview": [
+    "Law after law asks for an animal “of the first year”: young, sound and in its prime. It was the standard for Passover, the daily offering and many others.",
+    "A shepherd told an animal’s age by its teeth. A yearling is just beginning to lose its milk teeth, which is why Yoel jokes that town buyers can’t tell “a yearling from a two-tooth”."
+   ],
+   "onscreen": "Elazar turns the buyer to a sound animal, checks its teeth, and refuses to haggle.",
+   "sources": [
+    {
+     "ref": "Deuteronomy 14:24–26 (KJV)",
+     "ctx": "Moses allows for distance: those living too far to carry their tithe may sell it at home, then buy what they need at the place of worship.",
+     "text": "And if the way be too long for thee, so that thou art not able to carry it; or if the place be too far from thee, which the LORD thy God shall choose to set his name there, when the LORD thy God hath blessed thee: Then shalt thou turn it into money, and bind up the money in thine hand, and shalt go unto the place which the LORD thy God shall choose: And thou shalt bestow that money for whatsoever thy soul lusteth after, for oxen, or for sheep, or for wine, or for strong drink, or for whatsoever thy soul desireth: and thou shalt eat there before the LORD thy God, and thou shalt rejoice, thou, and thine household,"
+    },
+    {
+     "ref": "John 2:14 (KJV)",
+     "ctx": "In John’s account, Yeshua finds animals being sold in the Temple courts.",
+     "text": "And found in the temple those that sold oxen and sheep and doves, and the changers of money sitting:"
+    },
+    {
+     "ref": "Leviticus 23:12 (KJV)",
+     "ctx": "God’s instructions for the firstfruits of the harvest, on the day the first sheaf is offered.",
+     "text": "And ye shall offer that day when ye wave the sheaf an he lamb without blemish of the first year for a burnt offering unto the LORD."
+    },
+    {
+     "ref": "Numbers 6:14 (KJV)",
+     "ctx": "The offering a Nazirite brings at the end of a special vow, where the same age is required.",
+     "text": "And he shall offer his offering unto the LORD, one he lamb of the first year without blemish for a burnt offering, and one ewe lamb of the first year without blemish for a sin offering, and one ram without blemish for peace offerings,"
+    }
+   ],
+   "details": [
+    [
+     "Telling the age",
+     "By the teeth"
+    ],
+    [
+     "Two-tooth",
+     "A sheep with its first pair of adult teeth, a little over a year old"
+    ],
+    [
+     "Passover and daily offering",
+     "On their own cards"
+    ]
+   ],
+   "ask": [
+    "What two requirements for the lamb does Leviticus 23:12 give?"
+   ],
+   "rel": [
+    "buyer",
+    "ex125",
+    "sheep"
+   ],
+   "convo": [
+    [
+     "Elazar",
+     "This one. A year old. Healthy. Perfect."
+    ],
+    [
+     "Elazar",
+     "The price is the price. I don’t argue over what’s going to God."
+    ]
+   ]
+  },
+  "yoel": {
+   "kind": "Person",
+   "title": "Yoel",
+   "sub": "A shepherd of the household",
+   "composite": true,
+   "thumb": {
+    "img": "FCG01_S04_1239_yoel",
+    "z": "190%",
+    "pos": "50% 25%"
+   },
+   "overview": [
+    "Yoel is the household’s go-between, usually first with the news from the road.",
+    "Keeping a flock well meant knowing it closely, which is the standard he and Elazar work by."
+   ],
+   "onscreen": "",
+   "sources": [],
+   "details": [
+    [
+     "Role",
+     "Shepherd of the household"
+    ]
+   ],
+   "ask": [],
+   "rel": [
+    "elazar",
+    "bethlehem"
+   ],
+   "convo": [
+    [
+     "Yoel",
+     "My wife took two whole nights with our first. Two. I wore a path in the floor walking."
+    ]
+   ]
+  },
+  "wayjerusalem": {
+   "kind": "Place",
+   "title": "On the way to Jerusalem",
+   "sub": "The people, the priests and their offerings",
+   "glyph": "ד",
+   "thumb": {
+    "img": "FCG01_S03_1003_census",
+    "z": "cover",
+    "pos": "40% 60%"
+   },
+   "article": "migdal",
+   "overview": [
+    "Alfred Edersheim places Migdal Eder “close by Bethlehem, on the road to Jerusalem”, and calls it the station where shepherds watched flocks “destined for sacrifices in the Temple”.",
+    "Both the people and the priests needed animals for the altar. The Law let families living far away turn their tithe into money and buy what they needed when they arrived. The priests offered two lambs every day, paid for from the Temple’s funds."
+   ],
+   "onscreen": "",
+   "sources": [
+    {
+     "ref": "Alfred Edersheim, Sketches of Jewish Social Life",
+     "ctx": "A nineteenth-century scholar of Jewish life in the time of Christ.",
+     "text": "For, close by Bethlehem, on the road to Jerusalem, was a tower, known as Migdal Eder, the “watch-tower of the flock.” For here was the station where shepherds watched the flocks destined for sacrifices in the Temple."
+    },
+    {
+     "ref": "Deuteronomy 14:24–26 (KJV)",
+     "ctx": "The people: those who live too far from the place of worship may buy what they need when they arrive.",
+     "text": "And if the way be too long for thee, so that thou art not able to carry it; or if the place be too far from thee, which the LORD thy God shall choose to set his name there, when the LORD thy God hath blessed thee: Then shalt thou turn it into money, and bind up the money in thine hand, and shalt go unto the place which the LORD thy God shall choose: And thou shalt bestow that money for whatsoever thy soul lusteth after, for oxen, or for sheep, or for wine, or for strong drink, or for whatsoever thy soul desireth: and thou shalt eat there before the LORD thy God, and thou shalt rejoice, thou, and thine household."
+    },
+    {
+     "ref": "Numbers 28:3 (KJV)",
+     "ctx": "The priests: the daily offering.",
+     "text": "And thou shalt say unto them, This is the offering made by fire which ye shall offer unto the LORD; two lambs of the first year without spot day by day, for a continual burnt offering."
+    },
+    {
+     "ref": "Mishnah Shekalim 4:1",
+     "ctx": "How the daily offering was paid for.",
+     "text": "The half-shekels collected in the Temple chamber bought the animals for the daily offerings, the additional offerings and all the communal offerings.",
+     "para": true
+    }
+   ],
+   "details": [
+    [
+     "Bethlehem to Jerusalem",
+     "About 9 km"
+    ],
+    [
+     "The daily offering",
+     "Two lambs (Numbers 28:3)"
+    ]
+   ],
+   "ask": [],
+   "rel": [
+    "shekalim",
+    "migdaleder",
+    "buyer",
+    "road"
+   ]
+  },
+  "ex132": {
+   "kind": "Scripture",
+   "title": "Exodus 13:2",
+   "sub": "The firstborn belongs to God",
+   "glyph": "ב",
+   "thumb": {
+    "img": "FCG01_S06_1716_still",
+    "z": "cover",
+    "pos": "50% 80%"
+   },
+   "overview": [
+    "The Law says the firstborn of Israel, “both of man and of beast”, belongs to God.",
+    "Luke calls this child “her firstborn son” (Luke 2:7)."
+   ],
+   "onscreen": "Sarah hands the newborn to Elazar, and he checks the child the way he checks a lamb.",
+   "sources": [
+    {
+     "ref": "Exodus 13:2 (KJV)",
+     "ctx": "God speaks to Moses after the first Passover.",
+     "text": "Sanctify unto me all the firstborn, whatsoever openeth the womb among the children of Israel, both of man and of beast: it is mine."
+    }
+   ],
+   "details": [
+    [
+     "Applies to",
+     "People and animals"
+    ],
+    [
+     "In Luke",
+     "“Her firstborn son” (Luke 2:7)"
+    ]
+   ],
+   "ask": [
+    "The same law covers a firstborn child and a firstborn lamb. What does that add to this moment?"
+   ],
+   "rel": [
+    "luke27",
+    "birth",
+    "luke222"
+   ]
+  },
+  "gen228": {
+   "kind": "Scripture",
+   "title": "Genesis 22:8",
+   "sub": "God will provide a lamb",
+   "glyph": "ג",
+   "thumb": {
+    "img": "FCG01_S09_2729_still",
+    "z": "cover",
+    "pos": "55% 40%"
+   },
+   "overview": [
+    "On the way up the mountain, Isaac asks where the lamb is. Abraham answers that God himself will provide it.",
+    "John later calls Jesus “the Lamb of God”."
+   ],
+   "onscreen": "After a lifetime of wrapping lambs for the altar, Elazar sees who is giving this time.",
+   "sources": [
+    {
+     "ref": "Genesis 22:8 (KJV)",
+     "ctx": "Abraham answers his son.",
+     "text": "And Abraham said, My son, God will provide himself a lamb for a burnt offering: so they went both of them together."
+    },
+    {
+     "ref": "John 1:29 (KJV)",
+     "ctx": "John the Baptist sees Jesus coming.",
+     "text": "The next day John seeth Jesus coming unto him, and saith, Behold the Lamb of God, which taketh away the sin of the world."
+    }
+   ],
+   "details": [
+    [
+     "Spoken by",
+     "Abraham"
+    ],
+    [
+     "Spoken to",
+     "Isaac"
+    ]
+   ],
+   "ask": [
+    "Elazar has given lambs to God all his life. What changes when God is the one who provides?"
+   ],
+   "rel": [
+    "luke215",
+    "tamid",
+    "ex125"
+   ]
+  },
+  "luke222": {
+   "kind": "Scripture",
+   "title": "Luke 2:22–24",
+   "sub": "The family goes up to Jerusalem",
+   "glyph": "ל",
+   "thumb": {
+    "img": "FCG01_S09_2729_still",
+    "z": "cover",
+    "pos": "10% 40%"
+   },
+   "overview": [
+    "When the days of purification are over, Yosef and Miryam take the child up to Jerusalem to present him to the Lord.",
+    "Their offering is two birds. The Law gives this offering to a mother who is not able to bring a lamb."
+   ],
+   "onscreen": "Miryam and Yosef at the manger, with the night nearly over.",
+   "sources": [
+    {
+     "ref": "Luke 2:22–24 (KJV)",
+     "ctx": "After the birth, the family keeps the Law.",
+     "text": "And when the days of her purification according to the law of Moses were accomplished, they brought him to Jerusalem, to present him to the Lord; (As it is written in the law of the Lord, Every male that openeth the womb shall be called holy to the Lord;) And to offer a sacrifice according to that which is said in the law of the Lord, A pair of turtledoves, or two young pigeons."
+    },
+    {
+     "ref": "Leviticus 12:8 (KJV)",
+     "ctx": "The offering for a mother after childbirth.",
+     "text": "And if she be not able to bring a lamb, then she shall bring two turtles, or two young pigeons; the one for the burnt offering, and the other for a sin offering: and the priest shall make an atonement for her, and she shall be clean."
+    }
+   ],
+   "details": [
+    [
+     "Where",
+     "Jerusalem"
+    ],
+    [
+     "Offering",
+     "Two turtledoves or two young pigeons"
+    ]
+   ],
+   "ask": [
+    "This family brings birds to the Temple, not a lamb. What do you notice about that, after this film?"
+   ],
+   "rel": [
+    "wayjerusalem",
+    "ex132",
+    "luke219"
+   ]
+  }
+ }
+}
