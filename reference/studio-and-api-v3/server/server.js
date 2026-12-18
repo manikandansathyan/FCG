@@ -14,9 +14,11 @@ const ROOT = path.join(__dirname, '..');
 const PORT = +(process.argv[2] || process.env.PORT || 8830);
 // Handover: the film's stream files live once, in ../../media/film (shared by all three apps).
 const STATIC = [['/admin', path.join(ROOT, 'admin')], ['/film', path.join(ROOT, '..', '..', 'media', 'film')], ['/', path.join(ROOT, 'site')]];
-const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
+const MIME = {
+  '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.json': 'application/json', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml',
-  '.mp4': 'video/mp4', '.m4s': 'video/iso.segment', '.txt': 'text/plain; charset=utf-8', '.ico': 'image/x-icon', '.vtt': 'text/vtt' };
+  '.mp4': 'video/mp4', '.m4s': 'video/iso.segment', '.txt': 'text/plain; charset=utf-8', '.ico': 'image/x-icon', '.vtt': 'text/vtt'
+};
 
 /* ---------- live updates (server-sent events) ---------- */
 const listeners = new Set();
@@ -43,9 +45,11 @@ function summary(it) {
   const live = ver(it.live_id), work = ver(it.work_id);
   const d = JSON.parse((work || live || { data: 'null' }).data);
   const state = work ? work.status : (it.signed ? 'live' : 'unsigned');
-  return { id: it.id, film_id: it.film_id, type: it.type, typeLabel: (R.TYPES[it.type] || {}).label, key: it.key, sort: it.sort,
+  return {
+    id: it.id, film_id: it.film_id, type: it.type, typeLabel: (R.TYPES[it.type] || {}).label, key: it.key, sort: it.sort,
     title: R.titleOf(it.type, it.key, d), state, stateLabel: state === 'unsigned' ? 'Live, waiting for sign-off' : R.STEP_LABEL[state],
-    isLive: !!it.live_id, signed: !!it.signed, updated: (work || live || {}).updated_at, by: userName((work || live || {}).author) };
+    isLive: !!it.live_id, signed: !!it.signed, updated: (work || live || {}).updated_at, by: userName((work || live || {}).author)
+  };
 }
 function detail(it) {
   const s = summary(it);
@@ -195,8 +199,10 @@ function queueFor(u) {
 /* ---------- Film Book: the film's text in reading order ---------- */
 function filmBook(filmId) {
   const items = all("SELECT * FROM items WHERE film_id = ? AND type IN ('film','scene','card','caption','person','article') ORDER BY sort, id", filmId);
-  const pack = it => { const s = summary(it); const w = ver(it.work_id), l = ver(it.live_id);
-    return { ...s, data: JSON.parse((w || l).data), liveData: l ? JSON.parse(l.data) : null, changed: !!w }; };
+  const pack = it => {
+    const s = summary(it); const w = ver(it.work_id), l = ver(it.live_id);
+    return { ...s, data: JSON.parse((w || l).data), liveData: l ? JSON.parse(l.data) : null, changed: !!w };
+  };
   const by = t => items.filter(i => i.type === t).map(pack);
   return { film: by('film')[0], scenes: by('scene'), cards: by('card'), captions: by('caption'), people: by('person'), articles: by('article') };
 }
@@ -242,9 +248,11 @@ function timeline(filmId) {
     .map(f => ({ id: f.id, t: f.data.t, img: f.data.img, points: f.data.points || [] })).sort((a, b) => a.t - b.t);
   const captions = all("SELECT * FROM items WHERE film_id = ? AND type = 'caption'", filmId).map(it => ({ id: it.id, ...liveData(it) })).sort((a, b) => a.t - b.t);
   const runtime = film.runtime || 0;
-  return { film: { id: filmId, title: film.title, runtime, stream: '/' + (film.stream || ''), hero: film.hero },
+  return {
+    film: { id: filmId, title: film.title, runtime, stream: '/' + (film.stream || ''), hero: film.hero },
     scenes: scenes.map((s, i) => ({ id: s.id, n: s.n, t: s.t, end: (scenes[i + 1] || { t: runtime }).t, title: s.title, place: s.place, time: s.time, img: s.img })),
-    cards, frames, captions };
+    cards, frames, captions
+  };
 }
 
 /* ---------- media ---------- */
@@ -263,8 +271,10 @@ function mediaUsage() {
 }
 function mediaList() {
   const use = mediaUsage(), scenes = filmScenes('tower');
-  return all('SELECT * FROM media ORDER BY film_id IS NULL, film_id, scene IS NULL, scene, t IS NULL, t, file').map(r => ({ ...r, tags: JSON.parse(r.tags),
-    sceneTitle: r.scene ? (scenes[r.scene - 1] || {}).title : null, usedBy: use[r.file] || [] }));
+  return all('SELECT * FROM media ORDER BY film_id IS NULL, film_id, scene IS NULL, scene, t IS NULL, t, file').map(r => ({
+    ...r, tags: JSON.parse(r.tags),
+    sceneTitle: r.scene ? (scenes[r.scene - 1] || {}).title : null, usedBy: use[r.file] || []
+  }));
 }
 const slug = s => String(s || '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
 function mediaName(b) {
@@ -344,8 +354,10 @@ function serveStatic(req, res, pathname) {
       const ext = path.extname(file).toLowerCase(), video = ext === '.mp4' || ext === '.txt';
       const lm = st.mtime.toUTCString();
       if (!video && req.headers['if-modified-since'] === lm) { res.writeHead(304); return res.end(); }
-      res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream', 'Content-Length': st.size, 'Last-Modified': lm,
-        'Cache-Control': video ? 'public, max-age=3600' : 'no-cache' });
+      res.writeHead(200, {
+        'Content-Type': MIME[ext] || 'application/octet-stream', 'Content-Length': st.size, 'Last-Modified': lm,
+        'Cache-Control': video ? 'public, max-age=3600' : 'no-cache'
+      });
       fs.createReadStream(file).pipe(res);
     });
     return;
@@ -358,8 +370,27 @@ async function api(req, res, url) {
   // Writes must come from this site (blocks cross-site form posts).
   if (m !== 'GET') {
     const origin = req.headers.origin;
-    need(!origin || origin === `http://${req.headers.host}`, 'Cross-site request refused.');
-    need((req.headers['content-type'] || '').includes('application/json'), 'Send JSON.', 415);
+
+    if (origin) {
+      let originUrl;
+
+      try {
+        originUrl = new URL(origin);
+      } catch {
+        throw new Fail(403, 'Invalid request origin.');
+      }
+
+      need(
+        originUrl.host === req.headers.host,
+        'Cross-site request refused.'
+      );
+    }
+
+    need(
+      (req.headers['content-type'] || '').includes('application/json'),
+      'Send JSON.',
+      415
+    );
   }
 
   /* public: the live site */
@@ -387,8 +418,10 @@ async function api(req, res, url) {
     return send(res, 200, { ok: true }, undefined, { 'Set-Cookie': 'fcg=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0' });
   }
 
-  if (p === '/api/demo' && m === 'GET') return send(res, 200, { on: DEMO, users: DEMO ? all('SELECT id, name, role, lang FROM users WHERE active = 1 ORDER BY id')
-    .map(x => ({ ...x, roleLabel: R.ROLES[x.role].label, about: R.ROLES[x.role].about })) : [] });
+  if (p === '/api/demo' && m === 'GET') return send(res, 200, {
+    on: DEMO, users: DEMO ? all('SELECT id, name, role, lang FROM users WHERE active = 1 ORDER BY id')
+      .map(x => ({ ...x, roleLabel: R.ROLES[x.role].label, about: R.ROLES[x.role].about })) : []
+  });
   if (p === '/api/demo/login' && m === 'POST') {
     need(DEMO, 'Demo sign-in is switched off.', 403);
     const b = await readBody(req), usr = one('SELECT * FROM users WHERE id = ? AND active = 1', +b.id); need(usr, 'No such account.', 404);
@@ -401,14 +434,20 @@ async function api(req, res, url) {
 
   need(u, 'Please sign in.', 401);
 
-  if (p === '/api/me') return send(res, 200, { ...u, roleLabel: R.ROLES[u.role].label, roleAbout: R.ROLES[u.role].about,
+  if (p === '/api/me') return send(res, 200, {
+    ...u, roleLabel: R.ROLES[u.role].label, roleAbout: R.ROLES[u.role].about,
     demo: DEMO,
-    can: { approve: R.can.approve(u), review: R.can.review(u), users: R.can.users(u), audit: R.can.audit(u), restore: R.can.restore(u), place: R.can.place(u), media: R.can.media(u),
-      write: Object.keys(R.TYPES).filter(t => R.can.write(u, t)) } });
-  if (p === '/api/meta') return send(res, 200, { roles: R.ROLES, types: R.TYPES, steps: R.STEPS, stepLabels: R.STEP_LABEL, written: R.WRITTEN, film: R.FILM,
+    can: {
+      approve: R.can.approve(u), review: R.can.review(u), users: R.can.users(u), audit: R.can.audit(u), restore: R.can.restore(u), place: R.can.place(u), media: R.can.media(u),
+      write: Object.keys(R.TYPES).filter(t => R.can.write(u, t))
+    }
+  });
+  if (p === '/api/meta') return send(res, 200, {
+    roles: R.ROLES, types: R.TYPES, steps: R.STEPS, stepLabels: R.STEP_LABEL, written: R.WRITTEN, film: R.FILM,
     langs: (JSON.parse((ver((one("SELECT live_id FROM items WHERE film_id IS NULL AND type = 'setting' AND key = 'langs'") || {}).live_id) || { data: '[]' }).data)).filter(l => l.ready),
     translate: AI.status(),
-    films: all('SELECT * FROM films ORDER BY sort') });
+    films: all('SELECT * FROM films ORDER BY sort')
+  });
 
   if (p === '/api/dashboard') {
     const counts = all("SELECT COALESCE(v.status, CASE WHEN i.signed = 0 THEN 'unsigned' ELSE 'live' END) st, COUNT(*) n FROM items i LEFT JOIN versions v ON v.id = i.work_id GROUP BY st");
