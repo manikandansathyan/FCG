@@ -569,4 +569,6 @@ const server = http.createServer(async (req, res) => {
     if (!res.headersSent) send(res, e.code || 500, { error: e instanceof Fail ? e.message : 'Something went wrong on the server.' });
   }
 });
-server.listen(PORT, '127.0.0.1', () => console.log(`The First Century Genesis is running.\n  Site:  http://localhost:${PORT}/\n  CMS:   http://localhost:${PORT}/admin/`));
+server.listen(PORT, '0.0.0.0', () => {
+  console.log(`The First Century Genesis is running on port ${PORT}`);
+});
